@@ -12,6 +12,8 @@ I wanted to carry some of that sentiment into this project. I believe people sho
 
 I'm still learning myself. If Mylo helps even one person understand something they previously struggled with, encourages them to experiment, or inspires them to pursue machine learning further, then it has served its purpose.
 
+Mylo embraces a spectrum of colours because everyone is unique, and no single characteristic defines who we are. Just as there are many ways to express ourselves, there are many ways to learn, understand, and discover.
+
 # Prerequisites
 
 Mylo is designed for computer science students and programmers interested in exploring machine learning. A basic understanding of Python, linear algebra, calculus, and probability is recommended. No previous experience with machine learning is required.
