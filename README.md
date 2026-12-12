@@ -2,7 +2,7 @@
 
 I started Mylo to refresh and refine my understanding of machine learning while creating something that might help other computer science students explore it on their own.
 
-When I was learning machine learning, I often found myself needing to see how the math translated into code. I wanted to understand what the variables represented, how the matrix dimensions changed, and what was actually happening during training.
+When I first started to learn machine learning, I often found myself needing to see how the math translated into code. I wanted to understand what the variables represented, how the matrix dimensions changed, and what was actually happening during training.
 
 Mylo is my attempt at creating the kind of resource I would have appreciated when I first started learning.
 
