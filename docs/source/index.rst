@@ -54,3 +54,11 @@ Mylo is currently in early development.
 
 Follow the project's progress on
 `GitHub <https://github.com/ethanwarriner/Mylo>`__.
+
+API Conventions
+---------------
+
+.. toctree::
+   :maxdepth: 2
+
+   model_conventions
