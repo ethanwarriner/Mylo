@@ -63,3 +63,11 @@ API Conventions
 
    model_conventions
    input_validation
+
+Regression
+----------
+
+.. toctree::
+   :maxdepth: 1
+
+   regression_metrics
