@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mylo"
+version = "0.0.0"
+description = "A Python machine learning library built for understanding."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+
+authors = [
+    { name = "Ethan Warriner" }
+]
+
+keywords = [
+    "machine-learning",
+    "education",
+    "mathematics",
+    "regression",
+    "classification",
+    "clustering"
+]
+
+dependencies = [
+    "numpy>=2.0"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-cov",
+    "ruff",
+    "build"
+]
+
+docs = [
+    "sphinx"
+]
+
+[project.urls]
+Homepage = "https://github.com/ethanwarriner/Mylo"
+Repository = "https://github.com/ethanwarriner/Mylo"
+Issues = "https://github.com/ethanwarriner/Mylo/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mylo"]
