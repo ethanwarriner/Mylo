@@ -1,5 +1,7 @@
 # Mylo
 
+[![Mylo CI](https://github.com/ethanwarriner/Mylo/actions/workflows/ci.yml/badge.svg)](https://github.com/ethanwarriner/Mylo/actions/workflows/ci.yml)
+
 ### Machine learning, step by step.
 
 Mylo is a Python machine learning library built for understanding.
@@ -32,6 +34,64 @@ environment and documentation standards.
 
 You can follow development through the
 [project milestones](https://github.com/ethanwarriner/Mylo/milestones).
+
+## Development
+
+Mylo requires Python 3.11 or higher.
+
+### Clone the repository
+
+```bash
+git clone https://github.com/ethanwarriner/Mylo.git
+cd Mylo
+```
+
+### Create a virtual environment
+
+**macOS / Linux**
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+**Windows (PowerShell)**
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+```
+
+### Install development dependencies
+
+```bash
+python -m pip install --upgrade pip
+python -m pip install -e ".[dev,docs]"
+```
+
+### Run quality checks
+
+```bash
+ruff check .
+ruff format --check .
+python -m pytest
+```
+
+### Build documentation
+
+```bash
+sphinx-build -b html docs/source docs/build/html
+```
+
+Open `docs/build/html/index.html` in your browser.
+
+### Build the package
+
+```bash
+python -m build
+```
+
+Distribution files will be generated in the `dist/` directory.
 
 ## License
 
