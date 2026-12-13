@@ -1,0 +1,47 @@
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Packaging and distribution
+build/
+dist/
+*.egg-info/
+eggs/
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Ruff cache
+.ruff_cache/
+
+# Sphinx documentation builds
+docs/_build/
+docs/build/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Editor configuration
+.vscode/
+.idea/
+
+# Environment variables and secrets
+.env 
+.env.* 
+!.env.example
+
+# GitHub tooling
+.github/modernize/.runtime/
