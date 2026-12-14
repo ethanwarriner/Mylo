@@ -71,3 +71,11 @@ Regression
    :maxdepth: 1
 
    regression_metrics
+
+Model Selection
+---------------
+
+.. toctree::
+   :maxdepth: 1
+   
+   model_selection
