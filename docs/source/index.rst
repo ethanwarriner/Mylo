@@ -61,22 +61,29 @@ API Conventions
 .. toctree::
    :maxdepth: 2
 
-   model_conventions
-   input_validation
+   conventions/model_conventions
+   conventions/input_validation
 
 Regression
 ----------
 
 .. toctree::
-   :maxdepth: 1
+   :maxdepth: 2
 
-   linear_regression
-   regression_metrics
+   regression/linear_regression
+
+Metrics
+-------
+
+.. toctree::
+   :maxdepth: 2
+
+   metrics/regression_metrics
 
 Model Selection
 ---------------
 
 .. toctree::
-   :maxdepth: 1
+   :maxdepth: 2
 
-   model_selection
+   model_selection/train_test_split

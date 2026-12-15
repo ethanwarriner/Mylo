@@ -1,11 +1,8 @@
-Model Selection
-===============
+Train-Test Split
+================
 
 Model selection utilities help evaluate how well a machine learning
 model generalizes to previously unseen data.
-
-Train-Test Split
-----------------
 
 A common approach to evaluating a model is to divide a dataset
 into two independent subsets.
