@@ -1,1 +1,5 @@
-"""Regression models for predicting continuous target values."""
+"""Regression models for Mylo."""
+
+from .linear_regression import LinearRegression
+
+__all__ = ["LinearRegression"]

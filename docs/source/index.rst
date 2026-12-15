@@ -70,6 +70,7 @@ Regression
 .. toctree::
    :maxdepth: 1
 
+   linear_regression
    regression_metrics
 
 Model Selection
@@ -77,5 +78,5 @@ Model Selection
 
 .. toctree::
    :maxdepth: 1
-   
+
    model_selection
