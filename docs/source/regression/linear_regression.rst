@@ -463,4 +463,4 @@ API Reference
 -------------
 
 .. autoclass:: mylo.regression.LinearRegression
-   :members: train, predict
+   :members: train, predict, summary, show_shapes, explain

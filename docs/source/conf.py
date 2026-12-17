@@ -27,10 +27,10 @@ autodoc_typehints = "description"
 
 # -- Napoleon configuration --------------------------------------------------
 
-napolean_google_docstring = False
-napolean_numpy_docstring = True
-napolean_include_init_with_doc = False
-napolean_include_private_with_doc = False
+napoleon_google_docstring = False
+napoleon_numpy_docstring = True
+napoleon_include_init_with_doc = False
+napoleon_include_private_with_doc = False
 
 
 # -- HTML output -------------------------------------------------------------

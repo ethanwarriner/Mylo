@@ -8,6 +8,110 @@ from mylo.metrics import mean_squared_error
 
 
 class LinearRegression:
+    r"""
+    Linear regression using ordinary least squares or gradient descent.
+
+    Linear regression models the relationship between one or more
+    input features and a continuous numerical target.
+
+    The model learns a coefficient for each feature and an intercept
+    by minimizing the squared differences between actual and
+    predicted target values.
+
+    Attributes
+    ----------
+    coefficients_ : ndarray of shape (n_features,) or None
+        Learned coefficient associated with each input feature.
+        Each coefficient represents the change in the prediction
+        for a one-unit increase in its corresponding feature,
+        holding all other features constant.
+
+    intercept_ : float or None
+        Constant term added to each prediction. Represents the
+        predicted target value when all input features are zero.
+
+    n_samples_ : int or None
+        Number of samples used during training.
+
+    n_features_ : int or None
+        Number of input features observed during training.
+
+    feature_names_ : tuple or None
+        Feature names recorded during training, when available.
+
+    original_X_shape_ : tuple or None
+        Shape of the training features before validation.
+
+    original_y_shape_ : tuple or None
+        Shape of the training targets before validation.
+
+    X_shape_ : tuple or None
+        Shape of the feature matrix after validation and reshaping.
+
+    y_shape_ : tuple or None
+        Shape of the target vector after validation and reshaping.
+
+    solver_ : str or None
+        Optimization algorithm used during the most recent
+        successful training run.
+
+    learning_rate_ : float or None
+        Learning rate used during gradient descent.
+        None when using ordinary least squares.
+
+    epochs_ : int or None
+        Number of training epochs performed during gradient descent.
+        None when using ordinary least squares.
+
+    loss_history_ : list of float
+        Mean squared error recorded after each gradient descent
+        update. The first element corresponds to epoch 1.
+
+        Empty before training and when using ordinary least squares.
+
+    Notes
+    -----
+    The linear regression prediction function is
+
+    .. math::
+
+        \hat{y} = w_1x_1 + w_2x_2 + \cdots + w_dx_d + b
+
+    where :math:`w_j` is the coefficient associated with feature
+    :math:`x_j`, :math:`d` is the number of features and :math:`b`
+    is the intercept.
+
+    In matrix form,
+
+    .. math::
+
+        \hat{\mathbf{y}} = X\mathbf{w} + b\mathbf{1}
+
+    Learned attributes are populated after a successful call to
+    ``train()``. Retraining replaces the previously learned
+    parameters, training configuration and loss history.
+
+    Examples
+    --------
+    Train a simple linear regression model.
+
+    >>> from mylo.regression import LinearRegression
+    >>> model = LinearRegression()
+    >>> model.train([1, 2, 3, 4], [3, 5, 7, 9])
+
+    Inspect the learned parameters.
+
+    >>> model.coefficients_.round(4)
+    array([2.])
+    >>> round(model.intercept_, 4)
+    1.0
+
+    Make predictions for new samples.
+
+    >>> model.predict([5, 6]).round(4)
+    array([11., 13.])
+    """
+
     def __init__(self):
         # Learned parameters
         self.coefficients_ = None
@@ -43,6 +147,163 @@ class LinearRegression:
         show_progress=False,
         progress_interval=10,
     ):
+        r"""
+        Learn the coefficients and intercept from training data.
+
+        Supports ordinary least squares and full-batch gradient
+        descent for estimating the model parameters.
+
+        Parameters
+        ----------
+        X : array-like of shape (n_samples, n_features) or (n_samples,)
+            Training features. Accepts Python lists, NumPy arrays
+            and pandas DataFrames or Series.
+
+            Each row represents a sample and each column represents
+            a feature. One-dimensional inputs are automatically
+            reshaped according to the number of target values.
+
+        y : array-like of shape (n_samples,) or (n_samples, 1)
+            Continuous numerical target values corresponding to
+            the training samples.
+
+            A single-column target matrix is automatically
+            converted into a one-dimensional vector.
+
+        solver : {"least_squares", "gradient_descent"}, default="least_squares"
+            Algorithm used to estimate the model parameters.
+
+            - ``"least_squares"`` computes the solution directly
+              using NumPy's least-squares solver.
+            - ``"gradient_descent"`` iteratively updates the
+              coefficients and intercept to minimize the mean
+              squared error.
+
+        learning_rate : float, default=0.01
+            Step size used when updating the coefficients and
+            intercept during gradient descent.
+
+            Must be a positive, finite number. Excessively large
+            values may cause training to diverge.
+
+            Only used when ``solver="gradient_descent"``.
+
+        epochs : int, default=1000
+            Number of complete passes through the training dataset.
+            Each epoch performs one parameter update using all
+            training samples.
+
+            Must be a positive integer.
+
+            Only used when ``solver="gradient_descent"``.
+
+        show_progress : bool, default=False
+            Display training progress, including the current epoch
+            and mean squared error.
+
+            Only used when ``solver="gradient_descent"``.
+
+        progress_interval : int, default=10
+            Number of epochs between displayed progress updates.
+
+            The first and final epochs are always displayed when
+            progress reporting is enabled.
+
+            Must be a positive integer. This setting does not
+            affect how frequently training losses are recorded.
+
+            Only used when ``solver="gradient_descent"``.
+
+        Returns
+        -------
+        None
+            Updates the model's learned attributes in place.
+
+        Raises
+        ------
+        InvalidParameterError
+            If the solver is unsupported or a gradient descent
+            parameter is invalid.
+
+        InvalidShapeError
+            If the inputs are empty, have invalid dimensions,
+            contain different numbers of samples or have
+            incompatible pandas indexes.
+
+        FeatureMismatchError
+            If the training DataFrame contains duplicate
+            feature names.
+
+        ValueError
+            If the inputs contain non-finite values or cannot
+            be converted to real numbers.
+
+        FloatingPointError
+            If gradient descent produces non-finite predictions
+            or loss values during training.
+
+        Notes
+        -----
+        Ordinary least squares minimizes the residual sum of squares.
+
+        .. math::
+
+            \mathrm{RSS} =
+            \sum_{i=1}^{n}(y_i-\hat{y}_i)^2
+
+        Gradient descent minimizes the mean squared error.
+
+        .. math::
+
+            J(\mathbf{w}, b) =
+            \frac{1}{n}\sum_{i=1}^{n}(\hat{y}_i-y_i)^2
+
+        Both objectives have the same set of minimizing parameters.
+
+        Gradient descent initializes all coefficients and the
+        intercept to zero. After each parameter update, the mean
+        squared error is recorded in ``loss_history_``.
+
+        Training losses are recorded regardless of whether
+        ``show_progress`` is enabled.
+
+        Each successful training call replaces the previously
+        learned parameters, training configuration and loss
+        history. If training fails, the previous model state
+        is preserved.
+
+        Examples
+        --------
+        Train using ordinary least squares.
+
+        >>> from mylo.regression import LinearRegression
+        >>> X = [1, 2, 3, 4]
+        >>> y = [3, 5, 7, 9]
+        >>> model = LinearRegression()
+        >>> model.train(X, y)
+        >>> model.predict([5, 6]).round(4)
+        array([11., 13.])
+
+        Train using gradient descent.
+
+        >>> model.train(
+        ...     X,
+        ...     y,
+        ...     solver="gradient_descent",
+        ...     learning_rate=0.01,
+        ...     epochs=5000,
+        ... )
+
+        Inspect the number of recorded training losses.
+
+        >>> len(model.loss_history_)
+        5000
+
+        Check whether the training loss decreased.
+
+        >>> model.loss_history_[-1] < model.loss_history_[0]
+        True
+        """
         # Validate solver
         if not isinstance(solver, str) or solver not in [
             "least_squares",
@@ -96,6 +357,104 @@ class LinearRegression:
         self.y_shape_ = y.shape
 
     def predict(self, X):
+        r"""
+        Predict continuous target values for new samples.
+
+        Predictions are calculated using the coefficients and
+        intercept learned during training.
+
+        Parameters
+        ----------
+        X : array-like of shape (n_samples, n_features) or (n_samples,)
+            Input features. Accepts Python lists, NumPy arrays
+            and pandas DataFrames or Series.
+
+            Each sample must contain the same number of features
+            used during training, in the same order.
+
+            One-dimensional inputs are automatically reshaped
+            according to the number of features learned during
+            training.
+
+            - For a single-feature model, each value represents
+              a separate sample.
+            - For a multiple-feature model, the entire input
+              represents a single sample.
+
+            When both training and prediction inputs contain
+            feature names, their names and order must match.
+
+        Returns
+        -------
+        ndarray of shape (n_samples,)
+            Predicted target values in the same order as the
+            supplied samples.
+
+        Raises
+        ------
+        NotTrainedError
+            If the model has not been trained.
+
+        FeatureMismatchError
+            If the number of features, feature names or feature
+            ordering is incompatible with the training data.
+
+        InvalidShapeError
+            If the input is empty or has invalid dimensions.
+
+        ValueError
+            If the input contains non-finite values or cannot
+            be converted to real numbers.
+
+        Notes
+        -----
+        Predictions are calculated using
+
+        .. math::
+
+            \hat{\mathbf{y}} = X\mathbf{w} + b\mathbf{1}
+
+        where
+
+        - :math:`X` is the input feature matrix.
+        - :math:`\mathbf{w}` is the learned coefficient vector.
+        - :math:`b` is the learned intercept.
+        - :math:`\mathbf{1}` is a vector of ones.
+        - :math:`\hat{\mathbf{y}}` is the prediction vector.
+
+        Each feature value is multiplied by its corresponding
+        coefficient. The resulting contributions are summed
+        and the intercept is added.
+
+        The equivalent NumPy expression is
+
+        .. code-block:: python
+
+            predictions = X @ self.coefficients_ + self.intercept_
+
+        Examples
+        --------
+        Predict multiple samples using a single feature.
+
+        >>> from mylo.regression import LinearRegression
+        >>> model = LinearRegression()
+        >>> model.train([1, 2, 3, 4], [3, 5, 7, 9])
+        >>> model.predict([5, 6, 7]).round(4)
+        array([11., 13., 15.])
+
+        Predict a single sample using multiple features.
+
+        >>> X = [[0, 0], [1, 0], [0, 1], [1, 1]]
+        >>> y = [5, 7, 2, 4]
+        >>> model.train(X, y)
+        >>> model.predict([1, 3]).round(4)
+        array([-2.])
+
+        Predict multiple samples using multiple features.
+
+        >>> model.predict([[1, 3], [4, 0]]).round(4)
+        array([-2., 13.])
+        """
         # Ensure the model has been trained
         self._check_trained("predict")
 
@@ -109,6 +468,54 @@ class LinearRegression:
         return X @ self.coefficients_ + self.intercept_
 
     def summary(self):
+        """
+        Display a summary of the trained linear regression model.
+
+        The summary includes the training configuration, learned
+        parameters and regression equation.
+
+        Returns
+        -------
+        None
+            Prints the model summary to standard output.
+
+        Raises
+        ------
+        NotTrainedError
+            If the model has not been trained.
+
+        Notes
+        -----
+        The summary displays the following information.
+
+        - Solver used during training.
+        - Number of training samples.
+        - Number of input features.
+        - Learned coefficients and intercept.
+        - Learned regression equation.
+
+        When gradient descent is used, the summary also displays
+        the learning rate, number of epochs and final training
+        mean squared error.
+
+        Feature names are displayed when available. Otherwise,
+        generic labels such as ``x1``, ``x2`` and ``x3`` are used.
+
+        Displayed numerical values are rounded for readability.
+        The underlying model parameters retain their full precision.
+
+        Calling this method does not modify the trained model.
+
+        Examples
+        --------
+        Train a model and display its summary.
+
+        >>> from mylo.regression import LinearRegression
+        >>> model = LinearRegression()
+        >>> model.train([1, 2, 3, 4], [3, 5, 7, 9])
+        >>> model.summary()  # doctest: +ELLIPSIS
+        Linear Regression - Summary...
+        """
         # Ensure the model has been trained
         self._check_trained("summary")
 
@@ -155,6 +562,104 @@ class LinearRegression:
         print(output, end="")
 
     def show_shapes(self, X=None, *, show_math=False):
+        r"""
+        Display the dimensions of training and prediction data.
+
+        Shows how Mylo interprets input data by comparing the
+        original input shapes with their internally validated
+        and reshaped representations.
+
+        Parameters
+        ----------
+        X : array-like or None, default=None
+            Optional input features used to demonstrate prediction
+            shapes.
+
+            If provided, the original and internally converted
+            feature shapes are displayed alongside the expected
+            shape of the prediction vector.
+
+            If None, only training data shapes are displayed.
+
+        show_math : bool, default=False
+            Display the mathematical expression used to calculate
+            predictions, including the dimensions of the feature
+            matrix, coefficient vector and resulting predictions.
+
+            Uses the supplied prediction data when available.
+            Otherwise, uses the training data dimensions.
+
+        Returns
+        -------
+        None
+            Prints the shape information to standard output.
+
+        Raises
+        ------
+        NotTrainedError
+            If the model has not been trained.
+
+        InvalidParameterError
+            If ``show_math`` is not a boolean.
+
+        FeatureMismatchError
+            If the supplied features are incompatible with the
+            features used during training.
+
+        InvalidShapeError
+            If the supplied input is empty or has invalid
+            dimensions.
+
+        ValueError
+            If the supplied input contains non-finite values
+            or cannot be converted to real numbers.
+
+        Notes
+        -----
+        Mylo represents input features as a two-dimensional
+        matrix of shape ``(n_samples, n_features)`` and regression
+        targets as a one-dimensional vector of shape ``(n_samples,)``.
+
+        During prediction, the dimensions of the matrix
+        multiplication follow
+
+        .. math::
+
+            \underbrace{X}_{n \times d}
+            \underbrace{\mathbf{w}}_{d}
+            + \underbrace{b}_{\text{scalar}}
+            \longrightarrow
+            \underbrace{\hat{\mathbf{y}}}_{n}
+
+        where :math:`n` is the number of samples and :math:`d`
+        is the number of features. The scalar intercept is added
+        to every element of the resulting vector.
+
+        This method can be called immediately after training.
+        A previous call to ``predict()`` is not required.
+
+        Calling this method does not modify the trained model.
+
+        Examples
+        --------
+        Inspect the training data shapes.
+
+        >>> from mylo.regression import LinearRegression
+        >>> model = LinearRegression()
+        >>> model.train([1, 2, 3, 4], [3, 5, 7, 9])
+        >>> model.show_shapes()  # doctest: +ELLIPSIS
+        Linear Regression - Shapes...
+
+        Inspect training and prediction data shapes.
+
+        >>> model.show_shapes([5, 6, 7])  # doctest: +ELLIPSIS
+        Linear Regression - Shapes...
+
+        Include the dimensions of the prediction calculation.
+
+        >>> model.show_shapes([5, 6, 7], show_math=True)  # doctest: +ELLIPSIS
+        Linear Regression - Shapes...
+        """
         # Ensure the model has been trained
         self._check_trained("show_shapes")
 
@@ -235,6 +740,118 @@ class LinearRegression:
         print(output, end="")
 
     def explain(self, X, *, sample_index=0):
+        r"""
+        Explain how the model calculates an individual prediction.
+
+        Displays the learned regression equation, substitutes the
+        selected sample's feature values and calculates each
+        feature's contribution to the final prediction.
+
+        Parameters
+        ----------
+        X : array-like of shape (n_samples, n_features) or (n_samples,)
+            Input features containing the sample to explain.
+
+            The number and ordering of features must match those
+            used during training.
+
+        sample_index : int, default=0
+            Zero-based position of the sample to explain.
+
+            For example, an index of 0 selects the first sample,
+            while an index of 1 selects the second sample.
+
+            When using pandas inputs, samples are selected by
+            position regardless of their index labels.
+
+        Returns
+        -------
+        None
+            Prints a step-by-step explanation of the prediction
+            to standard output.
+
+        Raises
+        ------
+        NotTrainedError
+            If the model has not been trained.
+
+        InvalidParameterError
+            If ``sample_index`` is not an integer or falls
+            outside the range of available samples.
+
+        FeatureMismatchError
+            If the supplied features are incompatible with the
+            features used during training.
+
+        InvalidShapeError
+            If the supplied input is empty or has invalid
+            dimensions.
+
+        ValueError
+            If the supplied input contains non-finite values
+            or cannot be converted to real numbers.
+
+        Notes
+        -----
+        The explanation consists of four steps.
+
+        1. Display the learned regression equation.
+        2. Substitute the selected sample's feature values.
+        3. Calculate each feature's contribution.
+        4. Sum the contributions and add the intercept.
+
+        The contribution of feature :math:`j` is calculated as
+
+        .. math::
+
+            c_j = w_j x_j
+
+        where :math:`w_j` is the learned coefficient and
+        :math:`x_j` is the corresponding feature value.
+
+        The final prediction is therefore
+
+        .. math::
+
+            \hat{y} = \sum_{j=1}^{d} c_j + b
+
+        where :math:`d` is the number of features and
+        :math:`b` is the intercept.
+
+        A positive contribution increases the prediction relative
+        to the intercept, while a negative contribution decreases
+        it, holding all other contributions fixed.
+
+        Displayed numerical values are rounded for readability.
+        The final prediction is calculated using the original
+        parameter values at full precision.
+
+        This method can be called immediately after training.
+        A previous call to ``predict()`` is not required.
+
+        Calling this method does not modify the trained model.
+
+        Examples
+        --------
+        Train a multiple linear regression model.
+
+        >>> from mylo.regression import LinearRegression
+        >>> X = [[0, 0], [1, 0], [0, 1], [1, 1]]
+        >>> y = [5, 7, 2, 4]
+        >>> model = LinearRegression()
+        >>> model.train(X, y)
+
+        Explain a single prediction.
+
+        >>> model.explain([1, 3])  # doctest: +ELLIPSIS
+        Linear Regression - Step-by-Step Prediction...
+
+        Explain the second sample in a collection of samples.
+
+        >>> X_test = [[1, 3], [4, 0]]
+        >>> model.explain(X_test, sample_index=1)  # doctest: +ELLIPSIS
+        Linear Regression - Step-by-Step Prediction...
+        """
         # Ensure the model has been trained
         self._check_trained("explain")
 
