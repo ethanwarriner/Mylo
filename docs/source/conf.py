@@ -1,9 +1,12 @@
+from importlib.metadata import version as get_version
+
 # -- Project information -----------------------------------------------------
 
 project = "Mylo"
 copyright = "2026, Ethan Warriner"
 author = "Ethan Warriner"
-release = "0.0.0"
+release = get_version("mylo")
+version = ".".join(release.split(".")[:2])
 
 
 # -- General configuration ---------------------------------------------------
