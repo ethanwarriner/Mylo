@@ -22,7 +22,7 @@ python -m pip install "https://github.com/ethanwarriner/Mylo/archive/refs/heads/
 For optional pandas support, use this command instead.
 
 ```bash
-python -m pip install "mylo[pandas] @ https://github.com/ethanwarriner/Mylo/archive/refs/heads/main.zip"
+python -m pip install "mylo-ml[pandas] @ https://github.com/ethanwarriner/Mylo/archive/refs/heads/main.zip"
 ```
 
 ## Your first prediction

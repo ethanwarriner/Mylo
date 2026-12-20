@@ -5,7 +5,7 @@ from importlib.metadata import version as get_version
 project = "Mylo"
 copyright = "2026, Ethan Warriner"
 author = "Ethan Warriner"
-release = get_version("mylo")
+release = get_version("mylo-ml")
 version = ".".join(release.split(".")[:2])
 
 

@@ -3,7 +3,7 @@ requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
-name = "mylo"
+name = "mylo-ml"
 version = "0.1.0"
 description = "An educational machine learning library built for understanding and experimentation."
 readme = "README.md"
