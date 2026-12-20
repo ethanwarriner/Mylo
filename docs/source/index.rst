@@ -87,3 +87,11 @@ Model Selection
    :maxdepth: 2
 
    model_selection/train_test_split
+
+Preprocessing
+-------------
+
+.. toctree::
+   :maxdepth: 2
+
+   preprocessing/standard_scaler
