@@ -47,10 +47,14 @@ jobs:
           python -m pip install -e ".[dev,docs,pandas]"
           python -m pip check
 
-      - name: Run tests with pandas
+      - name: Run tests with pandas and measure coverage
         run: |
           python -c "import pandas"
-          python -m pytest
+          python -m pytest \
+            --cov=src/mylo \
+            --cov-branch \
+            --cov-report=term-missing \
+            --cov-fail-under=80
 
       - name: Test documentation examples
         run: python -m pytest --doctest-modules src/mylo

@@ -75,7 +75,9 @@ def test_retraining_starts_fresh():
     np.testing.assert_allclose(model.predict([3]), [7])
 
 
-@pytest.mark.parametrize("rate", [0, -0.1, np.nan, np.inf, -np.inf, True, "0.1", None])
+@pytest.mark.parametrize(
+    "rate", [0, -0.1, np.nan, np.inf, -np.inf, True, "0.1", None, 10**400]
+)
 def test_invalid_learning_rate(rate):
     model = LinearRegression()
 

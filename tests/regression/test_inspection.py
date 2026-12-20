@@ -140,3 +140,15 @@ def test_invalid_progress_options(option, value):
     model = LinearRegression()
     with pytest.raises(InvalidParameterError, match=option):
         model.train([1, 2], [3, 5], solver="gradient_descent", **{option: value})
+
+
+def test_show_shapes_uses_training_data_when_X_is_omitted(capsys):
+    model = LinearRegression()
+    model.train([1, 2, 3], [3, 5, 7])
+
+    model.show_shapes(show_math=True)
+    output = capsys.readouterr().out
+
+    assert "Prediction Data" not in output
+    assert "Prediction Math (training data)" in output
+    assert "(3, 1) @ (1,) + scalar → (3,)" in output
