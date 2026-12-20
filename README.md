@@ -12,17 +12,24 @@ who want to see how the mathematics translates into Python.
 
 ## Installation
 
-Mylo requires Python 3.11 or later. To try the current development version,
-run the following command in a virtual environment.
+Mylo requires Python 3.11 or later.
+
+Install Mylo using pip.
 
 ```bash
-python -m pip install "https://github.com/ethanwarriner/Mylo/archive/refs/heads/main.zip"
+python -m pip install mylo-ml
 ```
 
-For optional pandas support, use this command instead.
+For optional pandas support, install Mylo with the pandas extra.
 
 ```bash
-python -m pip install "mylo-ml[pandas] @ https://github.com/ethanwarriner/Mylo/archive/refs/heads/main.zip"
+python -m pip install "mylo-ml[pandas]"
+```
+
+Mylo is distributed on PyPI as `mylo-ml` and imported in Python as `mylo`.
+
+```python
+from mylo.regression import LinearRegression
 ```
 
 ## Your first prediction
