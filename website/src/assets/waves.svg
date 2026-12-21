@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" preserveAspectRatio="none" fill="none" stroke-width="2">
+  <path d="M-40 100 C200 330 270 -110 580 128 S946 26 1240 207" stroke="#ff9780"/>
+  <path d="M-40 140 C200 305 300 -81 584 144 S972 -20 1240 172" stroke="#ff74b5"/>
+  <path d="M-40 180 C210 290 340 -43 592 162 S994 -32 1240 124" stroke="#b28cff"/>
+  <path d="M-40 220 C214 270 384 5 602 181 S1020 -24 1240 81" stroke="#6999ff"/>
+  <path d="M-40 260 C214 245 428 60 630 201 S1035 4 1240 36" stroke="#63e6da"/>
+</svg>

@@ -1,0 +1,23 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #faf9ff;
+  background: #090a17;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+p {
+  margin: 0;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.25em;
+}
+a:focus-visible {
+  outline: 3px solid #99f5ee;
+  outline-offset: 4px;
+}

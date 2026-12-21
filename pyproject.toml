@@ -67,6 +67,9 @@ Homepage = "https://github.com/ethanwarriner/Mylo"
 Repository = "https://github.com/ethanwarriner/Mylo"
 Issues = "https://github.com/ethanwarriner/Mylo/issues"
 
+[tool.hatch.build.targets.sdist]
+exclude = ["/website"]
+
 [tool.hatch.build.targets.wheel]
 packages = ["src/mylo"]
 
