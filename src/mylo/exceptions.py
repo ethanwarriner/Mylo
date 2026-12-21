@@ -27,3 +27,7 @@ class MyloWarning(UserWarning):
 
 class ConvergenceWarning(MyloWarning):
     """Issued when a model fails to satisfy its convergence criterion."""
+
+
+class UndefinedMetricWarning(MyloWarning):
+    """Issued when a metric cannot be mathematically defined."""

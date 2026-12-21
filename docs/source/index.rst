@@ -79,6 +79,7 @@ Metrics
    :maxdepth: 2
 
    metrics/regression_metrics
+   metrics/classification_metrics
 
 Model Selection
 ---------------
