@@ -28,6 +28,58 @@ KNN uses **instance-based learning**. Training stores independent copies
 of the points and their labels. At prediction time, the model uses the
 coordinates to find neighbours and their labels to decide how they vote.
 
+Reading the Model Summary
+-------------------------
+
+Call ``summary()`` after training to check which data and settings the
+model will use. You can call it before making a prediction. It takes no
+arguments and prints the report only when you ask for it.
+
+Here are the relevant parts of the report for our four points.
+
+>>> model.summary()  # doctest: +ELLIPSIS, +NORMALIZE_WHITESPACE
+K-Nearest Neighbors - Summary
+...
+Model Information
+    Training samples    4
+    Input features      2
+    Unique classes      3
+...
+    Neighbors (k)       3
+    Distance metric     Euclidean
+    Voting strategy     Uniform
+...
+    Class                    Samples     Percentage
+    Blue                           2         50.00%
+    Green                          1         25.00%
+    Red                            1         25.00%
+...
+    Total                          4        100.00%
+...
+
+The two input features, ``x1`` and ``x2``, are the horizontal and vertical
+coordinates. When the training data supplies column names, the report
+shows each name beside its feature number.
+
+The **Class Distribution** table counts all training points. If
+:math:`n_c` points belong to class :math:`c` out of :math:`n` training
+points, the percentage for that class is
+
+.. math::
+
+   \frac{n_c}{n} \times 100\%.
+
+Blue accounts for :math:`2/4 = 50\%` of the training set. For the query
+at the origin, two of the three nearest neighbours are blue. Under
+uniform voting, this gives Blue :math:`2/3` of the votes, or about
+:math:`66.67\%`. The training distribution stays the same when you
+change the query, but the neighbours and their votes can change.
+
+The report lists up to 20 features and 20 classes. It shows how many
+features were omitted and combines additional classes into a single
+**(Remaining classes)** row. All training samples count towards the total.
+The class order follows the columns of ``predict_proba()``.
+
 Inspecting the Neighbours
 -------------------------
 
@@ -235,5 +287,5 @@ API Reference
 -------------
 
 .. autoclass:: mylo.classification.KNearestNeighbors
-   :members: train, predict, predict_proba, kneighbors
+   :members: train, predict, predict_proba, kneighbors, summary
    :undoc-members:

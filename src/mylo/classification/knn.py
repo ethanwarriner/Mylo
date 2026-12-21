@@ -1,3 +1,6 @@
+import textwrap
+from collections import Counter
+
 import numpy as np
 
 from mylo._validation import get_feature_names, validate_X, validate_X_y
@@ -1237,6 +1240,113 @@ class KNearestNeighbors:
             indices.append(k_indices)
 
         return np.array(distances), np.array(indices)
+
+    def summary(self):
+        """
+        Print the training configuration, features, and class distribution.
+
+        You can call this method as soon as training succeeds. The summary
+        describes the most recent successful training run and leaves the
+        model unchanged.
+
+        Returns
+        -------
+        None
+            Prints the summary to standard output.
+
+        Raises
+        ------
+        NotTrainedError
+            If the model has not been trained.
+
+        Notes
+        -----
+        Features appear in training column order. Classes follow the
+        column order of ``predict_proba()``. The summary displays up to
+        20 features and 20 classes, grouping any remaining classes into
+        one row. Percentages use the full training sample count.
+        """
+        # Ensure the model has been trained
+        self._check_trained()
+
+        # Limit excessive output for large datasets
+        limit = 20
+
+        # Format training configuration
+        metric = self.metric_.title()
+        voting = self.voting_.replace("_", " ").title()
+
+        # Calculate training class distribution
+        counts = Counter(self.y_train_)
+
+        # Preserve the same class ordering as predict_proba()
+        rows = [(str(label), counts[label]) for label in self.classes_[:limit]]
+
+        # Group remaining classes when the display limit is exceeded
+        if self.n_classes_ > limit:
+            remaining = self.n_samples_ - sum(count for _, count in rows)
+            rows.append(("(Remaining classes)", remaining))
+
+        # Accomodate longer class labels
+        width = max(20, max(len(label) for label, _ in rows) + 2)
+        divider = "-" * (width + 31)
+
+        # Model information and training configuration
+        output = textwrap.dedent(f"""\
+            K-Nearest Neighbors - Summary
+            {divider}
+
+            Model Information
+                {"Training samples":<20}{self.n_samples_}
+                {"Input features":<20}{self.n_features_}
+                {"Unique classes":<20}{self.n_classes_}
+
+            Training Configuration
+            {divider}
+                {"Neighbors (k)":<20}{self.n_neighbors_}
+                {"Distance metric":<20}{metric}
+                {"Voting strategy":<20}{voting}
+
+            Input Features
+            {divider}
+        """)
+
+        # Display feature names when available
+        for i in range(min(self.n_features_, limit)):
+            feature = f"x{i + 1}"
+
+            if self.feature_names_ is None:
+                output += f"    {feature}\n"
+            else:
+                output += f"    {feature:<20}{self.feature_names_[i]}\n"
+
+        if self.n_features_ > limit:
+            output += f"    Features omitted: {self.n_features_ - limit}\n"
+
+        # Class distribution
+        output += f"\nClass Distribution\n{divider}\n"
+        output += f"    {'Class':<{width}}{'Samples':>12}{'Percentage':>15}\n"
+
+        for label, count in rows:
+            share = count / self.n_samples_
+            output += f"    {label:<{width}}{count:>12}{share:>15.2%}\n"
+
+        # Distribution totals
+        output += f"{divider}\n"
+        output += f"    {'Total':<{width}}{self.n_samples_:>12}{1.0:>15.2%}\n"
+
+        # Learning strategy
+        output += textwrap.dedent(f"""
+            Learning Strategy
+            {divider}
+                Instance-based learning
+
+                KNN stores a copy of each training sample and its
+                class label. At prediction time, the nearest
+                training samples vote on the class of the query.
+        """)
+
+        print(output, end="")
 
     def _find_neighbors(self, q):
         """
