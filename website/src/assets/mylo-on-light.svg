@@ -1,0 +1,50 @@
+<!-- Complete logo for light backgrounds -->
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 952 256" role="img" aria-labelledby="mylo-title">
+  <title id="mylo-title">Mylo</title>
+  <g id="melody">
+    <rect id="bar-1" x="2" y="130" width="32" height="123" rx="16" fill="#FC5269"/>
+    <rect id="bar-2" x="39" y="78" width="32" height="156" rx="16" fill="#FC8940"/>
+    <rect id="bar-3" x="76" y="38" width="36" height="168" rx="18" fill="#FDC743"/>
+    <rect id="bar-4" x="119" y="110" width="36" height="121" rx="18" fill="#F2719A"/>
+    <rect id="bar-5" x="162" y="151" width="36" height="104" rx="18" fill="#BB84D9"/>
+    <rect id="bar-6" x="205" y="110" width="36" height="121" rx="18" fill="#F2719A"/>
+    <rect id="bar-7" x="248" y="38" width="36" height="168" rx="18" fill="#FDC743"/>
+    <rect id="bar-8" x="289" y="78" width="32" height="156" rx="16" fill="#FC8940"/>
+    <rect id="bar-9" x="326" y="130" width="32" height="123" rx="16" fill="#32DACF"/>
+    <circle id="dot-1" cx="94" cy="16" r="14.5" fill="#FDC743"/>
+    <circle id="dot-2" cx="137" cy="88.5" r="14.5" fill="#F2719A"/>
+    <circle id="dot-3" cx="223" cy="88.5" r="14.5" fill="#F2719A"/>
+    <circle id="dot-4" cx="266" cy="16" r="14.5" fill="#FDC743"/>
+  </g>
+  <!-- Custom outlines traced from the supplied Mylo wordmark. The visible gap is 80 units. -->
+  <g id="wordmark" fill="#14121C" transform="translate(438 47) scale(2.857142857)">
+    <path id="letter-m" d="
+      M0 6.9 Q0 3.65 3.2 3.65 H10.1 Q12.1 3.65 13.3 5.45
+      L29.1 29.7 44.9 5.45 Q46.1 3.65 48.1 3.65 H55
+      Q58.2 3.65 58.2 6.9 V52.8 Q58.2 55.7 55.3 55.7 H49.35
+      Q46.45 55.7 46.45 52.8 V22.15 L33.05 41.95
+      C31.4 44.75 26.8 44.75 25.15 41.95 L11.75 22.15
+      V52.8 Q11.75 55.7 8.85 55.7 H2.9 Q0 55.7 0 52.8 Z"/>
+    <path id="letter-y" d="
+      M67.1 14.85 H73.5 Q75.9 14.85 76.9 17.3 L86.7 41.8
+      L96.45 17.3 Q97.45 14.85 99.9 14.85 H105.9
+      C108.25 14.85 109.3 16.55 108.3 18.95 L89.45 61.3
+      C86.1 68.8 80.75 71.85 71.45 68.9
+      Q68.85 68.1 69.65 65.6 L70.8 61.8
+      Q71.5 59.4 74.05 59.85 C78.25 60.6 79.35 59.1 80.95 55.1
+      L64.85 18.95 C63.8 16.55 64.8 14.85 67.1 14.85 Z"/>
+    <path id="letter-l" d="
+      M114.35 4.25 Q114.35 0 118.55 0 H121.7 Q125.9 0 125.9 4.25
+      V52.35 Q125.9 55.7 122.55 55.7 H117.7 Q114.35 55.7 114.35 52.35 Z"/>
+    <path id="letter-o" fill-rule="evenodd" d="
+      M155.55 13.8 C142.2 13.8 131.8 22.8 131.8 35.35
+      C131.8 47.9 142.2 56.75 155.55 56.75
+      C168.9 56.75 179.3 47.9 179.3 35.35
+      C179.3 22.8 168.9 13.8 155.55 13.8 Z
+      M155.55 23.8 C148.65 23.8 143.6 28.85 143.6 35.35
+      C143.6 41.9 148.65 46.9 155.55 46.9
+      C162.45 46.9 167.5 41.9 167.5 35.35
+      C167.5 28.85 162.45 23.8 155.55 23.8 Z"/>
+  </g>
+</svg>

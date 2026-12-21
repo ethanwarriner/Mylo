@@ -1,3 +1,6 @@
+/* This file establishes styling shared throughout the website */
+
+/* Selects the root element of the document, which is <html> */
 :root {
   font-family: system-ui, sans-serif;
   color: #faf9ff;
@@ -8,15 +11,18 @@
 * {
   box-sizing: border-box;
 }
+
 body,
 h1,
 p {
   margin: 0;
 }
+
 a {
   color: inherit;
   text-underline-offset: 0.25em;
 }
+
 a:focus-visible {
   outline: 3px solid #99f5ee;
   outline-offset: 4px;

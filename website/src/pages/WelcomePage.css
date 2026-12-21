@@ -1,3 +1,5 @@
+/* This file determines the appearance and layout of the temporary homepage */
+
 .welcome {
   min-height: 100svh;
   display: grid;
@@ -10,11 +12,14 @@
     radial-gradient(ellipse 58% 68% at 50% 100%, #2b194f, transparent);
 }
 .welcome h1 {
-  font-size: clamp(5rem, 11vw, 9rem);
-  line-height: 1.12;
-  font-weight: 700;
-  letter-spacing: -0.075em;
-  padding-right: 0.075em;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.welcome h1 img {
+  display: block;
+  max-width: 100%;
+  height: auto;
 }
 .welcome p {
   max-width: 38ch;

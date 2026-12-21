@@ -1,11 +1,21 @@
+// Imports component containing GitHub and PyPI links
 import ProjectLinks from '../components/ProjectLinks'
+
+// Imports resuable logo component
+import Logo from '../components/Logo'
+
+// Loads the stylesheet associated with this page
 import './WelcomePage.css'
 
 export default function WelcomePage() {
   return (
     <main className="welcome">
-      <h1>Mylo</h1>
+      <h1>
+        <Logo width={352} />
+      </h1>
+
       <p>A Python library for exploring how models make predictions.</p>
+
       <ProjectLinks />
     </main>
   )

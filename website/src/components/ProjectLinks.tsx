@@ -1,3 +1,5 @@
+/* This component dynamically generates the GitHub and PyPI links */
+
 const links = [
   { label: 'GitHub', url: 'https://github.com/ethanwarriner/Mylo' },
   { label: 'PyPI', url: 'https://pypi.org/project/mylo-ml/' },
