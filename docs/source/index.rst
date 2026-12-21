@@ -72,6 +72,14 @@ Regression
 
    regression/linear_regression
 
+Classification
+--------------
+
+.. toctree::
+   :maxdepth: 2
+
+   classification/knn
+
 Metrics
 -------
 
