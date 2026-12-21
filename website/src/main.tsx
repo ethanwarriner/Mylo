@@ -13,6 +13,11 @@ import { createRoot } from 'react-dom/client'
 // Imports the application's root component from App.tsx
 import App from './App'
 
+// Import locally hosted typography
+import '@fontsource-variable/outfit'
+import '@fontsource-variable/dm-sans'
+import '@fontsource-variable/jetbrains-mono'
+
 // Loads the global stylesheet
 import './styles/global.css'
 

@@ -1,29 +1,174 @@
 /* This file establishes styling shared throughout the website */
 
-/* Selects the root element of the document, which is <html> */
+@import './variables.css';
+@import './math.css';
+
+/* Document defaults */
 :root {
-  font-family: system-ui, sans-serif;
-  color: #faf9ff;
-  background: #090a17;
   color-scheme: dark;
+  background-color: var(--color-background);
 }
 
-* {
+/* Light theme browser controls */
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+/* Include padding and borders in element dimensions */
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
+/* Remove default browser margins */
 body,
 h1,
+h2,
+h3,
+h4,
+h5,
+h6,
 p {
   margin: 0;
 }
 
+/* Default body typography */
+body {
+  font-family: var(--font-body);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-normal);
+  color: var(--color-text-primary);
+}
+
+/* Shared heading typography */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  color: var(--color-text-primary);
+}
+
+/* Major headings */
+h1,
+h2,
+h3 {
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+}
+
+/* Minor headings */
+h4,
+h5,
+h6 {
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-snug);
+}
+
+/* Heading hierarchy — Mobile */
+h1 {
+  font-size: var(--font-size-3xl);
+}
+
+h2 {
+  font-size: var(--font-size-2xl);
+}
+
+h3 {
+  font-size: var(--font-size-xl);
+}
+
+h4 {
+  font-size: var(--font-size-lg);
+}
+
+h5,
+h6 {
+  font-size: var(--font-size-md);
+}
+
+/* Heading hierarchy — Tablet */
+@media (min-width: 48rem) {
+  h1 {
+    font-size: var(--font-size-4xl);
+  }
+
+  h2 {
+    font-size: var(--font-size-3xl);
+  }
+
+  h3 {
+    font-size: var(--font-size-2xl);
+  }
+
+  h4 {
+    font-size: var(--font-size-xl);
+  }
+
+  h5 {
+    font-size: var(--font-size-lg);
+  }
+}
+
+/* Heading hierarchy — Desktop */
+@media (min-width: 64rem) {
+  h1 {
+    font-size: var(--font-size-5xl);
+  }
+
+  h2 {
+    font-size: var(--font-size-4xl);
+  }
+
+  h3 {
+    font-size: var(--font-size-3xl);
+  }
+
+  h4 {
+    font-size: var(--font-size-2xl);
+  }
+
+  h5 {
+    font-size: var(--font-size-xl);
+  }
+
+  h6 {
+    font-size: var(--font-size-lg);
+  }
+}
+
+/* Monospace typography */
+code,
+pre,
+kbd,
+samp {
+  font-family: var(--font-mono);
+  font-variant-ligatures: none;
+}
+
+/* Code block typography */
+pre {
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-code);
+}
+
+/* Hyperlinks */
 a {
-  color: inherit;
+  color: var(--color-link);
   text-underline-offset: 0.25em;
 }
 
-a:focus-visible {
-  outline: 3px solid #99f5ee;
+/* Hyperlink hover state */
+a:hover {
+  color: var(--color-link-hover);
+}
+
+/* Keyboard navigation focus indicators */
+:focus-visible {
+  outline: 3px solid var(--color-focus);
   outline-offset: 4px;
 }

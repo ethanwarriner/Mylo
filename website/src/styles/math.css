@@ -1,0 +1,64 @@
+/* Inline mathematical expressions */
+.math-inline {
+  font-size: 1em;
+  color: var(--color-text-primary);
+}
+
+/* Standalone mathematical equations */
+.math-display {
+  background-color: var(--color-equation-background);
+  border: 1px solid var(--color-equation-border);
+  border-inline-start: 4px solid var(--color-equation-accent);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+  margin-block: var(--space-6);
+  font-size: var(--font-size-equation);
+  text-align: center;
+  overflow-x: auto;
+}
+
+/* Shared mathematical and Python variable highlighting */
+
+[data-math-role='input'] {
+  color: var(--color-math-input);
+}
+
+[data-math-role='weight'] {
+  color: var(--color-math-weight);
+}
+
+[data-math-role='bias'] {
+  color: var(--color-math-bias);
+}
+
+[data-math-role='prediction'] {
+  color: var(--color-math-prediction);
+}
+
+[data-math-role='target'] {
+  color: var(--color-math-target);
+}
+
+[data-math-role='error'] {
+  color: var(--color-math-error);
+}
+
+/* Mathematical variable definitions */
+.math-definitions {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-2) var(--space-4);
+  margin-block: var(--space-4);
+}
+
+/* Mathematical symbols */
+.math-definitions dt {
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Variable descriptions */
+.math-definitions dd {
+  margin: 0;
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-relaxed);
+}
