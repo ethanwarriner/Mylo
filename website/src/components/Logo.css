@@ -1,0 +1,4 @@
+/* Use the dark wordmark on light backgrounds */
+:root[data-theme='light'] .mylo-logo {
+  content: url('../assets/mylo-on-light.svg');
+}

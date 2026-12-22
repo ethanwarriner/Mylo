@@ -2,6 +2,47 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <!-- Apply the preferred theme before the initial page render -->
+    <script id="theme-init">
+      ;(function () {
+        let theme = 'dark'
+
+        // Detect the operating system's preferred theme
+        if (
+          typeof window.matchMedia === 'function' &&
+          window.matchMedia('(prefers-color-scheme: light)').matches
+        ) {
+          theme = 'light'
+        }
+
+        // Prioritize the user's saved preference
+        try {
+          const savedTheme = localStorage.getItem('mylo-theme')
+
+          if (savedTheme === 'light' || savedTheme === 'dark') {
+            theme = savedTheme
+          }
+        } catch {
+          // Retain the system preference if storage is unavailable
+        }
+
+        // Apply the theme before React initializes
+        document.documentElement.dataset.theme = theme
+      })()
+    </script>
+
+    <!-- Establish the initial background before application styles load -->
+    <style>
+      html {
+        background-color: #0b0b16;
+        color-scheme: dark;
+      }
+
+      html[data-theme='light'] {
+        background-color: #fafafd;
+        color-scheme: light;
+      }
+    </style>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!--Description of the website that search engines may display in search results-->
     <meta

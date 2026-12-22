@@ -2,6 +2,7 @@
 
 @import './variables.css';
 @import './math.css';
+@import './controls.css';
 
 /* Document defaults */
 :root {
@@ -150,10 +151,34 @@ samp {
   font-variant-ligatures: none;
 }
 
-/* Code block typography */
+/* Inline code */
+:not(pre) > code {
+  background-color: var(--color-surface-elevated);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xs);
+  padding: 0.125em 0.375em;
+  font-size: 0.9em;
+}
+
+/* Standalone code blocks */
 pre {
+  background-color: var(--color-surface-elevated);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-6);
+  margin-block: var(--space-6);
   font-size: var(--font-size-sm);
   line-height: var(--line-height-code);
+  overflow-x: auto;
+}
+
+/* Code nested inside standalone code blocks */
+pre > code {
+  font-size: inherit;
+  color: inherit;
 }
 
 /* Hyperlinks */
@@ -171,4 +196,36 @@ a:hover {
 :focus-visible {
   outline: 3px solid var(--color-focus);
   outline-offset: 4px;
+}
+
+/* Smooth transitions between light and dark themes */
+@media (prefers-reduced-motion: no-preference) {
+  :where(
+    html,
+    body,
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    p,
+    a,
+    pre,
+    code,
+    input,
+    select,
+    textarea,
+    .button-primary,
+    .button-secondary,
+    .math-inline,
+    .math-display,
+    .math-definitions dd,
+    [data-math-role]
+  ) {
+    transition-property:
+      background-color, color, border-color, box-shadow, accent-color;
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--ease-in-out);
+  }
 }

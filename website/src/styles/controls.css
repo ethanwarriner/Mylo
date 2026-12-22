@@ -1,0 +1,76 @@
+/* Shared interactive control typography */
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* Text inputs, numerical inputs and selection controls */
+input:not([type]),
+input[type='text'],
+input[type='number'],
+input[type='search'],
+select,
+textarea {
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3) var(--space-4);
+}
+
+/* Placeholder text */
+input::placeholder,
+textarea::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
+/* Native interactive control accents */
+input[type='checkbox'],
+input[type='radio'],
+input[type='range'] {
+  accent-color: var(--color-button-primary);
+}
+
+/* Shared button appearance */
+.button-primary,
+.button-secondary {
+  padding: var(--space-3) var(--space-6);
+  border: none;
+  border-radius: var(--radius-md);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Primary buttons */
+.button-primary {
+  background-color: var(--color-button-primary);
+  color: var(--color-button-primary-text);
+}
+
+.button-primary:hover:not(:disabled) {
+  background-color: var(--color-button-primary-hover);
+}
+
+/* Secondary buttons */
+.button-secondary {
+  background-color: var(--color-button-secondary);
+  color: var(--color-button-secondary-text);
+}
+
+.button-secondary:hover:not(:disabled) {
+  background-color: var(--color-button-secondary-hover);
+}
+
+/* Disabled interactive controls */
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}

@@ -7,6 +7,9 @@ import Logo from '../components/Logo'
 // Loads the stylesheet associated with this page
 import './WelcomePage.css'
 
+// Import the theme selection utility
+import ThemeToggle from '../components/ThemeToggle'
+
 export default function WelcomePage() {
   return (
     <main className="welcome">
@@ -17,6 +20,8 @@ export default function WelcomePage() {
       <p>A Python library for exploring how models make predictions.</p>
 
       <ProjectLinks />
+
+      <ThemeToggle />
     </main>
   )
 }
