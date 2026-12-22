@@ -2,10 +2,7 @@
 import { useEffect, useRef, useState } from 'react'
 
 // Import React Router navigation components
-import { Link, NavLink, useLocation } from 'react-router'
-
-// Import introduction animation utilities
-import { shouldPlayIntro, markIntroPlayed } from '../utils/intro'
+import { Link, NavLink } from 'react-router'
 
 // Import navigation configuration
 import { navigationLinks, externalLinks } from '../config/navigation'
@@ -17,19 +14,13 @@ import ThemeToggle from './ThemeToggle'
 // Import navigation styles
 import './Navbar.css'
 
-export default function Navbar() {
-  // Retrieve the current website route
-  const { pathname } = useLocation()
+// Define the properties supported by the navigation bar
+interface NavbarProps {
+  playEntrance?: boolean
+}
 
-  // Determine whether to play the entrance animation on initial render
-  const [playEntrance] = useState(() => shouldPlayIntro(pathname))
-
-  // Record that the introduction has started for this browser session
-  useEffect(() => {
-    if (playEntrance) {
-      markIntroPlayed()
-    }
-  }, [playEntrance])
+// Receive the introduction state from the shared page layout
+export default function Navbar({ playEntrance = false }: NavbarProps) {
   // Track whether the mobile navigation menu is open
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 

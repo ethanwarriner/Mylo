@@ -1,22 +1,28 @@
-// Imports component containing GitHub and PyPI links
-import ProjectLinks from '../components/ProjectLinks'
+// Import homepage sections
+import HomeHero from '../components/HomeHero'
+import Installation from '../components/Installation'
+import Capabilities from '../components/Capabilities'
+import ModelInspection from '../components/ModelInspection'
+import LearningResources from '../components/LearningResources'
 
-// Imports resuable logo component
-import Logo from '../components/Logo'
-
-// Loads the stylesheet associated with this page
+// Import homepage layout styles
 import './HomePage.css'
 
 export default function HomePage() {
   return (
-    <main id="main-content" tabIndex={-1} className="welcome">
-      <h1>
-        <Logo width={352} />
-      </h1>
+    <main id="main-content" className="home-page" tabIndex={-1}>
+      {/* Main introduction and regression visualization */}
+      <HomeHero />
 
-      <p>A Python library for exploring how models make predictions.</p>
+      {/* Python installation instructions */}
+      <Installation />
 
-      <ProjectLinks />
+      {/* Supported machine learning capabilities */}
+      <Capabilities />
+
+      <ModelInspection />
+
+      <LearningResources />
     </main>
   )
 }

@@ -43,7 +43,12 @@ describe('Direct website navigation', () => {
 
     const page = within(screen.getByRole('main'))
 
-    expect(page.getByRole('heading', { level: 1, name: 'Mylo' })).toBeDefined()
+    expect(
+      page.getByRole('heading', {
+        level: 1,
+        name: 'Machine learning, step by step.',
+      }),
+    ).toBeDefined()
   })
 
   it('renders the Getting Started page directly', () => {

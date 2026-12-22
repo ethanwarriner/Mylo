@@ -1,0 +1,109 @@
+/* Learning resources section */
+.learning-resources {
+  padding-block: var(--space-24);
+}
+
+/* Section heading */
+.learning-resources h2 {
+  margin-bottom: var(--space-12);
+  text-align: center;
+  font-size: clamp(2rem, 3vw, 2.5rem);
+  line-height: var(--line-height-tight);
+  letter-spacing: -0.035em;
+}
+
+/* Arrange resource cards in three equal columns */
+.resources-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+
+/* Individual resource cards */
+.resource-card {
+  padding: var(--space-8);
+  gap: var(--space-4);
+}
+
+/* Resource titles */
+.resource-card h3 {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-snug);
+  letter-spacing: -0.025em;
+}
+
+/* Resource descriptions */
+.resource-card p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-relaxed);
+}
+
+/* Align resource links along the bottom of each card */
+.resource-card > a {
+  margin-top: auto;
+  padding-top: var(--space-2);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Animate the directional arrow */
+.resource-card > a span {
+  display: inline-block;
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+/* Highlight cards during keyboard navigation */
+.resource-card:focus-within {
+  border-color: var(--color-focus);
+}
+
+/* Apply hover effects on devices that support hovering */
+@media (hover: hover) {
+  .resource-card:hover {
+    border-color: var(--color-border-strong);
+  }
+
+  .resource-card > a:hover span {
+    transform: translateX(4px);
+  }
+}
+
+/* Tablet layout */
+@media (width < 60rem) {
+  .learning-resources {
+    padding-block: var(--space-16);
+  }
+
+  .resources-grid {
+    grid-template-columns: 1fr;
+    max-width: var(--width-sm);
+    margin-inline: auto;
+  }
+}
+
+/* Mobile layout */
+@media (width < 48rem) {
+  .learning-resources {
+    padding-block: var(--space-12);
+  }
+
+  .learning-resources h2 {
+    margin-bottom: var(--space-8);
+  }
+
+  .resource-card {
+    padding: var(--space-6);
+  }
+
+  .resource-card h3 {
+    font-size: var(--font-size-xl);
+  }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .resource-card > a:hover span {
+    transform: none;
+  }
+}

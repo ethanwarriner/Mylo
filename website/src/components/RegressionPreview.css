@@ -1,0 +1,257 @@
+/* Regression visualization container */
+.regression-preview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  width: 100%;
+  min-width: 0;
+}
+
+/* Responsive SVG graph */
+.regression-graph {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Horizontal and vertical grid lines */
+.regression-grid {
+  stroke: var(--color-border);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Numerical axis labels */
+.regression-axis-label {
+  fill: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: var(--font-weight-regular);
+}
+
+/* Linear regression equation */
+.regression-equation {
+  fill: var(--color-text-primary);
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: var(--font-weight-medium);
+}
+
+/* Spectrum-coloured regression line */
+.regression-line {
+  stroke-width: 4;
+}
+
+/* Individual training data points */
+.regression-point {
+  stroke: var(--color-background);
+  stroke-width: 3;
+}
+
+/* Improve graph contrast in light mode */
+[data-theme='light'] .regression-graph {
+  --color-coral: #c32949;
+  --color-orange: #c35412;
+  --color-yellow: #a16b00;
+  --color-pink: #b83b77;
+  --color-purple: #8246a8;
+  --color-teal: #08756f;
+}
+
+/* Improve readability on smaller screens */
+@media (width < 30rem) {
+  .regression-axis-label {
+    font-size: 20px;
+  }
+
+  .regression-equation {
+    font-size: 24px;
+  }
+
+  .regression-line {
+    stroke-width: 5;
+  }
+}
+
+/* Support high-contrast accessibility modes */
+@media (forced-colors: active) {
+  .regression-grid {
+    stroke: GrayText;
+  }
+
+  .regression-line {
+    stroke: CanvasText;
+  }
+
+  .regression-point {
+    fill: Highlight;
+    stroke: Canvas;
+  }
+
+  .regression-axis-label,
+  .regression-equation {
+    fill: CanvasText;
+  }
+}
+
+/* Compact Python code preview */
+.regression-code {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-5) var(--space-6);
+  overflow-x: auto;
+
+  background-color: var(--color-surface-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+
+  font-family: var(--font-mono);
+  font-size: clamp(0.8125rem, 1.1vw, 1.0625rem);
+  line-height: 1.75;
+  color: var(--color-text-primary);
+}
+
+/* Preserve Python formatting */
+.regression-code code {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  background: transparent;
+  padding: 0;
+  white-space: pre;
+}
+
+/* Python syntax highlighting */
+.syntax-variable {
+  color: var(--color-math-weight);
+}
+
+.syntax-class {
+  color: var(--color-math-prediction);
+}
+
+.syntax-method {
+  color: var(--color-math-bias);
+}
+
+.syntax-string {
+  color: var(--color-math-input);
+}
+
+.syntax-number {
+  color: var(--color-math-target);
+}
+
+.syntax-comment {
+  color: var(--color-text-muted);
+}
+
+/* Compact mobile code presentation */
+@media (width < 30rem) {
+  .regression-code {
+    padding: var(--space-4);
+    font-size: var(--font-size-xs);
+  }
+
+  /* Preserve Python formatting while allowing long lines to wrap */
+  .regression-code code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Animate individual training data points */
+@keyframes regression-point-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Respect the user's motion preferences */
+@media (prefers-reduced-motion: no-preference) {
+  /* Scale each point around its own centre */
+  .hero-enter .regression-point {
+    transform-box: fill-box;
+    transform-origin: center;
+
+    animation: regression-point-enter var(--hero-graph-point-duration, 300ms)
+      var(--ease-melody, ease-out) backwards;
+  }
+
+  /* Introduce the data points sequentially */
+  .hero-enter .regression-point:nth-child(1 of .regression-point) {
+    animation-delay: 150ms;
+  }
+
+  .hero-enter .regression-point:nth-child(2 of .regression-point) {
+    animation-delay: 200ms;
+  }
+
+  .hero-enter .regression-point:nth-child(3 of .regression-point) {
+    animation-delay: 250ms;
+  }
+
+  .hero-enter .regression-point:nth-child(4 of .regression-point) {
+    animation-delay: 300ms;
+  }
+
+  .hero-enter .regression-point:nth-child(5 of .regression-point) {
+    animation-delay: 350ms;
+  }
+}
+
+/* Reveal the regression line from left to right */
+@keyframes regression-line-draw {
+  from {
+    clip-path: inset(-8px calc(100% + 8px) -8px -8px) fill-box;
+  }
+
+  to {
+    clip-path: inset(-8px) fill-box;
+  }
+}
+
+/* Draw the regression line at a consistent speed */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-enter .regression-line {
+    animation: regression-line-draw 900ms var(--ease-linear, linear) 300ms
+      backwards;
+  }
+}
+
+/* Animate the regression line after introducing the data points */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-enter .regression-line {
+    animation: regression-line-draw var(--hero-regression-duration, 800ms)
+      var(--ease-graph, ease-in-out) 350ms backwards;
+  }
+}
+
+/* Introduce the Python implementation of the regression model */
+@keyframes regression-code-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Reveal the Python example as the regression line is drawn */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-enter .regression-code {
+    animation: regression-code-enter var(--hero-code-duration, 600ms)
+      var(--ease-entrance, ease-out) 600ms backwards;
+  }
+}
