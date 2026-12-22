@@ -1,0 +1,104 @@
+/* Base appearance of the Melody symbol */
+.melody {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Allow each bar to transform relative to its own dimensions */
+.melody-bar {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+/* Allow each point to transform around its own centre */
+.melody-point {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Only enable animations when reduced motion is not requested */
+@media (prefers-reduced-motion: no-preference) {
+  /* Animate each spectrum bar individually */
+  .melody-enter .melody-bar {
+    animation-name: melody-bar-rise;
+    animation-duration: var(--melody-bar-duration);
+    animation-timing-function: var(--ease-melody);
+    animation-delay: calc(var(--melody-index) * var(--melody-bar-stagger));
+    animation-fill-mode: backwards;
+  }
+
+  /* Animate each circular point individually */
+  .melody-enter .melody-point {
+    animation-name: melody-point-appear;
+    animation-duration: var(--melody-point-duration);
+    animation-timing-function: var(--ease-melody);
+    animation-delay: calc(
+      var(--melody-point-delay) + var(--melody-index) *
+        var(--melody-point-stagger)
+    );
+    animation-fill-mode: backwards;
+  }
+}
+
+/* Expand each bar vertically into its final position */
+@keyframes melody-bar-rise {
+  from {
+    transform: scaleY(0.25);
+    opacity: 0;
+  }
+
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+/* Introduce each point with a subtle upward movement */
+@keyframes melody-point-appear {
+  from {
+    transform: translateY(12px) scale(0.5);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Allow each bar group to transform independently */
+.melody-bar-group {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Enable hover animations on devices that support hovering */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .melody:hover .melody-bar-group {
+    animation-name: melody-equalizer;
+    animation-duration: var(--melody-hover-duration);
+    animation-timing-function: var(--ease-in-out);
+    animation-delay: calc(var(--melody-index) * var(--melody-hover-stagger));
+    animation-iteration-count: 1;
+  }
+}
+
+/* Simulate a travelling audio equalizer wave */
+@keyframes melody-equalizer {
+  0% {
+    transform: scaleY(1);
+  }
+
+  35% {
+    transform: scaleY(0.75);
+  }
+
+  70% {
+    transform: scaleY(1.05);
+  }
+
+  100% {
+    transform: scaleY(1);
+  }
+}

@@ -249,3 +249,96 @@ All components should follow these conventions.
 Mathematical variables should include descriptive labels.
 Graphs should use distinguishable markers or line styles.
 Status messages should include descriptive text alongside colour.
+
+## Motion and animation
+
+Animations should reinforce Mylo's visual identity, communicate
+interactivity and improve understanding of machine learning concepts.
+
+### General principles
+
+- Keep animations short, subtle and purposeful.
+- Never delay access to website content.
+- Avoid full-screen introductory animations.
+- Avoid continuous decorative animations.
+- Maintain consistent timing and easing.
+- Preserve the usability of static content.
+
+### Animation categories
+
+| Category                    | Recommended duration |
+| --------------------------- | -------------------- |
+| Interactive feedback        | 100–200ms            |
+| Hover effects               | 150–400ms            |
+| Content entrances           | 300–500ms            |
+| Melody formation            | 550ms                |
+| Mathematical visualizations | 500–1500ms           |
+
+### Easing conventions
+
+- Use --ease-melody for Melody animations.
+- Use --ease-entrance for content entrances.
+- Use --ease-graph for mathematical visualizations.
+
+### Performance
+
+Prefer animating the following CSS properties:
+
+- transform
+- opacity
+
+Avoid animating layout-dependent properties where possible:
+
+- width
+- height
+- margin
+- padding
+- top
+- left
+
+Reserve sufficient space for animated elements before animations begin.
+
+### Accessibility
+
+- Respect the user's prefers-reduced-motion preference.
+- Ensure content remains available without animation.
+- Never require animation completion before interaction.
+- Preserve keyboard navigation and visible focus indicators.
+- Ensure essential information is understandable without motion.
+
+### Educational animations
+
+Animations should help communicate mathematical relationships,
+model behaviour and changes in data.
+
+Whenever practical, educational animations should support:
+
+- Pausing
+- Replaying
+- Resetting
+- Step-by-step progression
+
+### Theme compatibility
+
+Animations must support both light and dark themes and use the
+existing design system colour variables.
+
+### Initial and repeat visits
+
+Homepage entrance animations should play once per browser tab
+session when the homepage is the initial destination.
+
+- Store animation completion using sessionStorage.
+- Do not replay entrance animations during internal navigation.
+- Do not replay entrance animations when switching themes.
+- Do not replay entrance animations following a page refresh.
+- Skip entrance animations when reduced motion is enabled.
+- Preserve access to content when browser storage is unavailable.
+- Keep optional hover animations independent of entrance animations.
+
+Use the following storage key:
+
+`mylo-intro-played`
+
+Educational animations may be replayed independently through
+explicit user interaction.

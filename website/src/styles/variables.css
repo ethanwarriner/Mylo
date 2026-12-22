@@ -132,6 +132,29 @@
   --ease-out: cubic-bezier(0, 0, 0.2, 1);
   --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
 
+  /* Melody entrance animation */
+  --melody-bar-duration: 290ms;
+  --melody-bar-stagger: 20ms;
+  --melody-point-duration: 300ms;
+  --melody-point-delay: 100ms;
+  --melody-point-stagger: 50ms;
+
+  /* Melody hover animation */
+  --melody-hover-duration: 400ms;
+  --melody-hover-stagger: 30ms;
+
+  /* Homepage entrance animations */
+  --hero-heading-duration: 400ms;
+  --hero-description-duration: 400ms;
+  --hero-graph-point-duration: 300ms;
+  --hero-regression-duration: 800ms;
+  --hero-code-duration: 600ms;
+
+  /* Animation easing */
+  --ease-melody: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-entrance: cubic-bezier(0, 0, 0.2, 1);
+  --ease-graph: cubic-bezier(0.4, 0, 0.2, 1);
+
   /* Mathematical highlighting */
   --color-math-input: var(--color-teal);
   --color-math-weight: var(--color-purple);

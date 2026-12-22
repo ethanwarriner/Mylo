@@ -1,4 +1,48 @@
+/* Shared logo appearance */
+.mylo-logo {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 952 / 256;
+}
+
 /* Use the dark wordmark on light backgrounds */
 :root[data-theme='light'] .mylo-logo {
   content: url('../assets/mylo-on-light.svg');
+}
+
+/* Preserve the original logo dimensions */
+.mylo-logo-animated {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: middle;
+}
+
+/* Reserve space for the complete logo */
+.mylo-logo-animated > .mylo-logo {
+  width: 100%;
+}
+
+/* Use the original static logo by default */
+.mylo-logo-animated > .melody {
+  display: none;
+}
+
+/* Enable the animated symbol when motion is permitted */
+@media (prefers-reduced-motion: no-preference) {
+  /* Hide the original static Melody symbol */
+  .mylo-logo-animated > .mylo-logo {
+    clip-path: inset(0 0 0 calc(100% * 360 / 952));
+  }
+
+  /* Position the animated Melody over the original symbol */
+  .mylo-logo-animated > .melody {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: calc(100% * 360 / 952);
+    height: 100%;
+  }
 }

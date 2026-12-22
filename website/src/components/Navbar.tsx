@@ -2,7 +2,10 @@
 import { useEffect, useRef, useState } from 'react'
 
 // Import React Router navigation components
-import { Link, NavLink } from 'react-router'
+import { Link, NavLink, useLocation } from 'react-router'
+
+// Import introduction animation utilities
+import { shouldPlayIntro, markIntroPlayed } from '../utils/intro'
 
 // Import navigation configuration
 import { navigationLinks, externalLinks } from '../config/navigation'
@@ -15,6 +18,18 @@ import ThemeToggle from './ThemeToggle'
 import './Navbar.css'
 
 export default function Navbar() {
+  // Retrieve the current website route
+  const { pathname } = useLocation()
+
+  // Determine whether to play the entrance animation on initial render
+  const [playEntrance] = useState(() => shouldPlayIntro(pathname))
+
+  // Record that the introduction has started for this browser session
+  useEffect(() => {
+    if (playEntrance) {
+      markIntroPlayed()
+    }
+  }, [playEntrance])
   // Track whether the mobile navigation menu is open
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
@@ -79,7 +94,7 @@ export default function Navbar() {
           aria-label="Mylo home"
           onClick={closeMenu}
         >
-          <Logo width={128} />
+          <Logo width={128} animated playEntrance={playEntrance} />
         </Link>
 
         {/* Primary navigation */}
