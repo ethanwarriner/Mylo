@@ -1,0 +1,30 @@
+/* Standard text links */
+:where(.app-link) {
+  color: var(--color-link);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+/* Standard link hover state */
+:where(.app-link):hover {
+  color: var(--color-link-hover);
+}
+
+/* Links styled as buttons */
+.button-link {
+  text-decoration: none;
+}
+
+/* Preserve primary button text colour when hovering */
+.button-link.button-primary:hover {
+  color: var(--color-button-primary-text);
+  text-decoration: none;
+}
+
+/* Preserve secondary button text colour when hovering */
+.button-link.button-secondary:hover {
+  color: var(--color-button-secondary-text);
+  text-decoration: none;
+}

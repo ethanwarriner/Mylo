@@ -192,10 +192,22 @@ a:hover {
   color: var(--color-link-hover);
 }
 
-/* Keyboard navigation focus indicators */
+/* Shared keyboard focus indicator */
 :focus-visible {
   outline: 3px solid var(--color-focus);
   outline-offset: 4px;
+}
+
+/* Keep the main content focus indicator inside the viewport */
+#main-content:focus-visible {
+  outline-offset: -4px;
+}
+
+/* Support operating system high-contrast modes */
+@media (forced-colors: active) {
+  :focus-visible {
+    outline-color: Highlight;
+  }
 }
 
 /* Smooth transitions between light and dark themes */

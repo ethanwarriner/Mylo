@@ -1,0 +1,56 @@
+/* Main page layout */
+.getting-started {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  padding-block: var(--space-16);
+}
+
+/* Page introduction */
+.getting-started-intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* Introduction description */
+.getting-started-intro p {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-relaxed);
+}
+
+/* Individual content sections */
+.getting-started section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+/* Section descriptions */
+.getting-started section p {
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-relaxed);
+}
+
+/* Additional spacing before code examples */
+.getting-started .code-block {
+  margin-top: var(--space-2);
+}
+
+/* Responsive layout for smaller screens */
+@media (width < 48rem) {
+  .getting-started {
+    gap: var(--space-8);
+    padding-block: var(--space-10);
+  }
+
+  .getting-started h1 {
+    font-size: var(--font-size-4xl);
+  }
+
+  .getting-started h2 {
+    font-size: var(--font-size-3xl);
+  }
+}

@@ -5,14 +5,11 @@ import ProjectLinks from '../components/ProjectLinks'
 import Logo from '../components/Logo'
 
 // Loads the stylesheet associated with this page
-import './WelcomePage.css'
+import './HomePage.css'
 
-// Import the theme selection utility
-import ThemeToggle from '../components/ThemeToggle'
-
-export default function WelcomePage() {
+export default function HomePage() {
   return (
-    <main className="welcome">
+    <main id="main-content" tabIndex={-1} className="welcome">
       <h1>
         <Logo width={352} />
       </h1>
@@ -20,8 +17,6 @@ export default function WelcomePage() {
       <p>A Python library for exploring how models make predictions.</p>
 
       <ProjectLinks />
-
-      <ThemeToggle />
     </main>
   )
 }

@@ -1,16 +1,23 @@
 /* This component dynamically generates the GitHub and PyPI links */
 
+// Import external project resources
+import { externalLinks } from '../config/navigation'
+
+// Import reusable link component
+import AppLink from './AppLink'
+
+// Define the external links displayed on the website
 const links = [
-  { label: 'GitHub', url: 'https://github.com/ethanwarriner/Mylo' },
-  { label: 'PyPI', url: 'https://pypi.org/project/mylo-ml/' },
+  { label: 'GitHub', url: externalLinks.github },
+  { label: 'PyPI', url: externalLinks.pypi },
 ]
 
 export default function ProjectLinks() {
   return (
     <nav aria-label="Project links">
       {links.map(({ label, url }) => (
-        <a href={url} key={url}>
-          {label}{' '}
+        <AppLink href={url} key={url}>
+          {label} {/* External link indicator */}
           <svg
             aria-hidden="true"
             width="14"
@@ -24,7 +31,7 @@ export default function ProjectLinks() {
           >
             <path d="M3 13 13 3 M4 3h9v9" />
           </svg>
-        </a>
+        </AppLink>
       ))}
     </nav>
   )

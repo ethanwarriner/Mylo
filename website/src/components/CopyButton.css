@@ -1,0 +1,55 @@
+/* Clipboard button */
+.copy-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+
+  flex-shrink: 0;
+  min-height: var(--space-8);
+  padding: var(--space-1) var(--space-3);
+
+  background-color: transparent;
+  color: var(--color-text-secondary);
+
+  border: none;
+  border-radius: var(--radius-sm);
+
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+/* Default hover appearance */
+.copy-button[data-status='idle']:hover {
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
+}
+
+/* Clipboard operation in progress */
+.copy-button[data-status='copying'] {
+  color: var(--color-text-muted);
+  cursor: progress;
+}
+
+/* Successful clipboard operation */
+.copy-button[data-status='success'] {
+  color: var(--color-success);
+}
+
+/* Failed clipboard operation */
+.copy-button[data-status='error'] {
+  color: var(--color-error);
+}
+
+/* Prevent the clipboard icon from shrinking */
+.copy-button svg {
+  flex-shrink: 0;
+}

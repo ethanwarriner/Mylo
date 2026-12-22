@@ -1,0 +1,38 @@
+/* Shared container layout */
+.container {
+  width: calc(100% - 2 * var(--space-6));
+  min-width: 0;
+  margin-inline: auto;
+}
+
+/* Small containers */
+.container-sm {
+  max-width: var(--width-sm);
+}
+
+/* Medium containers */
+.container-md {
+  max-width: var(--width-md);
+}
+
+/* Large containers */
+.container-lg {
+  max-width: var(--width-lg);
+}
+
+/* Extra-large containers */
+.container-xl {
+  max-width: var(--width-xl);
+}
+
+/* Double extra-large containers */
+.container-2xl {
+  max-width: var(--width-2xl);
+}
+
+/* Reduce horizontal spacing on smaller screens */
+@media (width < 48rem) {
+  .container {
+    width: calc(100% - 2 * var(--space-4));
+  }
+}

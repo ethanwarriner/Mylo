@@ -1,0 +1,31 @@
+/* Position the skip link above the visible screen */
+.skip-link {
+  position: fixed;
+  top: var(--space-4);
+  left: var(--space-4);
+  z-index: 1000;
+
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-md);
+
+  background-color: var(--color-button-primary);
+  color: var(--color-button-primary-text);
+
+  font-family: var(--font-body);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+
+  transform: translateY(calc(-100% - var(--space-6)));
+}
+
+/* Reveal the skip link when it receives keyboard focus */
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* Provide hover feedback */
+.skip-link:hover {
+  background-color: var(--color-button-primary-hover);
+  color: var(--color-button-primary-text);
+}

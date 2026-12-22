@@ -1,0 +1,58 @@
+/* Shared card appearance */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+
+  min-width: 0;
+  padding: var(--space-6);
+
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow-wrap: anywhere;
+
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+/* Default card */
+.card-default {
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Elevated card */
+.card-elevated {
+  background-color: var(--color-surface-elevated);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Outlined card */
+.card-outlined {
+  background-color: transparent;
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-none);
+}
+
+/* Card descriptions */
+.card > p {
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-relaxed);
+}
+
+/* Prevent buttons and links from stretching across the card */
+.card > button,
+.card > a {
+  align-self: flex-start;
+}
+
+/* Reduce padding on smaller screens */
+@media (width < 48rem) {
+  .card {
+    padding: var(--space-4);
+  }
+}
