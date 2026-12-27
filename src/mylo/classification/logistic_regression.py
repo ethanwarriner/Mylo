@@ -19,6 +19,12 @@ class LogisticRegression:
         Original labels in the column order used by predict_proba().
     loss_history_ : list of float
         Mean binary cross-entropy after each parameter update.
+    n_samples_ : int
+        Number of training samples.
+    original_X_shape_, original_y_shape_ : tuple
+        Feature and target dimensions before validation
+    X_shape_, y_shape_ : tuple
+        Feature and target dimensions used for training.
     n_features_ : int
         Number of features per sample.
     feature_names_ : tuple or None
@@ -41,6 +47,9 @@ class LogisticRegression:
         self.coefficients_ = None
         self.intercept_ = None
         self.classes_ = None
+        self.n_samples_ = None
+        self.original_X_shape_ = self.original_y_shape_ = None
+        self.X_shape_ = self.y_shape_ = None
         self.n_features_ = None
         self.feature_names_ = None
         self.loss_history_ = []
@@ -105,7 +114,9 @@ class LogisticRegression:
 
         epochs = int(epochs)
         feature_names = get_feature_names(X)
-        X, labels = validate_X_y(X, y, task="classification")
+        features, labels = validate_X_y(X, y, task="classification")
+        original_shapes = np.shape(X), np.shape(y)
+        X = features
         classes, y = np.unique(labels, return_inverse=True)
 
         if len(classes) != 2:
@@ -147,6 +158,9 @@ class LogisticRegression:
         self.intercept_ = float(intercept)
         self.classes_ = classes
         self.loss_history_ = loss_history
+        self.n_samples_ = n_samples
+        self.original_X_shape_, self.original_y_shape_ = original_shapes
+        self.X_shape_, self.y_shape_ = X.shape, y.shape
         self.n_features_ = n_features
         self.feature_names_ = feature_names
         self.learning_rate_ = learning_rate
@@ -176,23 +190,8 @@ class LogisticRegression:
         ValueError
             If features are invalid or the scores are non-finite.
         """
-        if self.coefficients_ is None:
-            raise NotTrainedError("Call train() before making predictions.")
-
-        X = validate_X(
-            X, n_features=self.n_features_, feature_names=self.feature_names_
-        )
-
-        with np.errstate(over="ignore", invalid="ignore"):
-            logits = X @ self.coefficients_ + self.intercept_
-
-        if not np.isfinite(logits).all():
-            raise ValueError(
-                "Prediction produced non-finite scores. Check feature scales."
-            )
-
-        # Evaluate both tails directly so a tiny probability survives rounding.
-        return np.column_stack((self.sigmoid(-logits), self.sigmoid(logits)))
+        _, _, _, probabilities = self._prediction_steps(X)
+        return probabilities
 
     def predict(self, X):
         """Return one original class label per sample as a 1D NumPy array.
@@ -245,3 +244,177 @@ class LogisticRegression:
                 losses = np.where(y == 1, -np.log(values), -np.log1p(-values))
 
         return float(losses.mean())
+
+    def summary(self):
+        """Print training settings, class order, learned weights and loss."""
+        self._check_trained()
+
+        print("Logistic Regression - Summary")
+        print("-" * 51)
+        print(f"    Training samples      {self.n_samples_}")
+        print(f"    Input features        {self.n_features_}")
+        print(f"    Classes (0, 1)        {self.classes_.tolist()}")
+        print(f"    Learning rate         {self.learning_rate_}")
+        print(f"    Epochs                {self.epochs_}")
+        print(f"    Decision threshold    {self.threshold_}")
+
+        print("\nLearned Parameters")
+
+        for i, weight in enumerate(self.coefficients_):
+            name = self.feature_names_[i] if self.feature_names_ else f"x{i + 1}"
+            print(f"    {name}    {weight:.6g}")
+
+        print(f"    Intercept    {self.intercept_:.6g}")
+
+        print("\nTraining Loss (binary cross-entropy)")
+        print(f"    After epoch 1    {self.loss_history_[0]:.6g}")
+        print(f"    Final loss       {self.loss_history_[-1]:.6g}")
+
+    def show_shapes(self, X=None, *, show_math=False):
+        """Print training and prediction dimensions without making predictions.
+
+        Parameters
+        ----------
+        X : array-like or None, default=None
+            Optional prediction samples. If omitted, use the training shape.
+        show_math : bool, default=False
+            Include the dimensions of intermediate calculations.
+        """
+        self._check_trained()
+
+        if not isinstance(show_math, (bool, np.bool_)):
+            raise InvalidParameterError("show_math must be True or False.")
+
+        def describe(original, validated):
+            if original == validated:
+                return f"{validated} (unchanged)"
+            return f"{original} → {validated}"
+
+        shape = self.X_shape_
+
+        if X is not None:
+            shape = validate_X(
+                X, n_features=self.n_features_, feature_names=self.feature_names_
+            ).shape
+
+        n, d = self.X_shape_
+        m = shape[0]
+
+        print("Logistic Regression - Shapes")
+        print("-" * 51)
+        print("Training Data")
+        print(f"    Features (X)    {describe(self.original_X_shape_, self.X_shape_)}")
+        print(f"    Targets (y)     {describe(self.original_y_shape_, self.y_shape_)}")
+        print(f"    Coefficients    {self.coefficients_.shape}")
+        print("    Intercept       () (scalar)")
+
+        if show_math:
+            print("\nTraining Math")
+            print(f"    Errors                  {(n,)}")
+            print(f"    Coefficient gradient    {(d, n)} @ {(n,)} → {(d,)}")
+            print("    Intercept gradient      () (scalar)")
+
+        if X is None:
+            print("\nPrediction Data (using training dimensions)")
+        else:
+            print("\nPrediction Data")
+            print(f"    Features (X)    {describe(np.shape(X), shape)}")
+
+        if show_math:
+            print(f"    Logits          {shape} @ {(d,)} + scalar → {(m,)}")
+            print(f"    Sigmoid         {(m,)} (one probability per sample)")
+
+        print(f"    Probabilities   {(m, 2)} (one column per class)")
+        print(f"    Predictions     {(m,)} (one label per sample)")
+
+    def explain(self, X, *, sample_index=0):
+        """Print how one sample becomes a predicted class.
+
+        Parameters
+        ----------
+        X : array-like
+            Samples in the same format as predict().
+        sample_index : int, default=0
+            Zero-based row position, including for pandas inputs.
+
+        Notes
+        -----
+        Displayed feature contributions are rounded. The threshold comparison
+        uses the full probability. Equality selects the second class.
+        """
+        features, scores, logits, probabilities = self._prediction_steps(X)
+
+        if (
+            not isinstance(sample_index, (int, np.integer))
+            or isinstance(sample_index, (bool, np.timedelta64))
+            or not 0 <= sample_index < len(features)
+        ):
+            raise InvalidParameterError(
+                f"sample_index must be an integer from 0 to {len(features) - 1}."
+            )
+
+        row = features[sample_index]
+        z = float(logits[sample_index])
+        p0, p1 = probabilities[sample_index].tolist()
+
+        first, second = self.classes_.tolist()
+        positive = p1 >= self.threshold_
+        comparison = ">=" if positive else "<"
+
+        # Rounding must never make a threshold decision look wrong.
+        probability = f"{p1:.6g}"
+
+        if (float(probability) >= self.threshold_) != positive:
+            probability = str(p1)
+
+        print("Logistic Regression - Step-by-Step Prediction")
+        print("-" * 51)
+        print(f"Sample {sample_index}    {row.tolist()}")
+
+        print("\nStep 1 - Multiply each feature by its weight")
+
+        for i, value in enumerate(row):
+            name = self.feature_names_[i] if self.feature_names_ else f"x{i + 1}"
+            weight = self.coefficients_[i]
+            print(f"    {name}    {value:.6g} × {weight:.6g} = {value * weight:.6g}")
+
+        print("\nStep 2 - Add the intercept")
+
+        total = scores[sample_index]
+        print(f"    Logit = {total:.6g} + ({self.intercept_:.6g}) = {z:.6g}")
+
+        print("\nStep 3 - Convert the logit to class probabilities")
+        print(f"    sigmoid({z:.6g}) = 1 / (1 + exp({-z:.6g})) = {probability}")
+        print(f"    P({first}) = {p0:.6g}")
+        print(f"    P({second}) = {probability}")
+
+        print("\nStep 4 - Apply the decision threshold")
+        print(f"    P({second}) = {probability} {comparison} {self.threshold_}")
+        print(f"    Choose {second} at or above the threshold, otherwise {first}.")
+        print(f"    Final prediction    {second if positive else first}")
+
+    def _check_trained(self):
+        """Require successful training before prediction or inspection."""
+        if self.coefficients_ is None:
+            raise NotTrainedError("Call train() before using this method.")
+
+    def _prediction_steps(self, X):
+        """Use the same batch calculations for prediction and explanation."""
+        self._check_trained()
+
+        X = validate_X(
+            X, n_features=self.n_features_, feature_names=self.feature_names_
+        )
+
+        with np.errstate(over="ignore", invalid="ignore"):
+            scores = X @ self.coefficients_
+            logits = scores + self.intercept_
+
+        if not np.isfinite(logits).all():
+            raise ValueError(
+                "Prediction produced non-finite scores. Check feature scales."
+            )
+
+        probabilities = np.column_stack((self.sigmoid(-logits), self.sigmoid(logits)))
+
+        return X, scores, logits, probabilities

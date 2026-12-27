@@ -80,6 +80,45 @@ If the loss grows or training overflows, try a smaller learning rate or
 scale the features. Each call to ``train()`` starts from scratch. If it
 fails, the previous successful model remains available.
 
+Inspect a trained model
+-----------------------
+
+Use a small example to see how the threshold changes the decision.
+The model below learns one weight in a single update.
+
+>>> from mylo.classification import LogisticRegression
+>>> demo = LogisticRegression()
+>>> demo.train([-1, 1], ["no", "yes"], learning_rate=1, epochs=1, threshold=0.7)
+>>> demo.summary()  # doctest: +ELLIPSIS
+Logistic Regression - Summary
+...
+>>> demo.show_shapes([1, 2, 3], show_math=True)  # doctest: +ELLIPSIS
+Logistic Regression - Shapes
+...
+    Probabilities   (3, 2) (one column per class)
+    Predictions     (3,) (one label per sample)
+
+Each row has two probabilities, one for each label, and one prediction.
+The arrow in the feature and target rows shows how Mylo reshaped the input.
+Omit the samples to see the dimensions for a batch the size of the training set.
+
+>>> demo.explain([1, 2, 3], sample_index=0)  # doctest: +ELLIPSIS
+Logistic Regression - Step-by-Step Prediction
+...
+    P(yes) = 0.622459 < 0.7
+    Choose yes at or above the threshold, otherwise no.
+    Final prediction    no
+>>> demo.predict([1, 2, 3]).tolist()
+['no', 'yes', 'yes']
+
+For the first sample, "yes" is more likely than "no", but its probability
+falls below 0.7. With the default threshold of 0.5, the same probability
+would give "yes". The comparison uses the full probability before rounding.
+
+All three methods print their results and return ``None``. Call ``train()``
+first. Use a boolean for ``show_math`` and a zero-based row position for
+``sample_index``. For a DataFrame, keep the training column order.
+
 API reference
 -------------
 
