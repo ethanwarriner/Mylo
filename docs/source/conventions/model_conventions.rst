@@ -122,7 +122,7 @@ Common learned attributes include:
       - Learned coefficients.
     * - ``intercept_``
       - Learned intercept.
-    * - ``loss_history``
+    * - ``loss_history_``
       - Recorded training losses.
     * - ``n_features_``
       - Number of input features.
@@ -153,8 +153,8 @@ configurations.
 
     model = LinearRegression()
 
-    model.train(X, y, epochs=100)
-    model.train(X, y, epochs=500)
+    model.train(X, y, solver="gradient_descent", epochs=100)
+    model.train(X, y, solver="gradient_descent", epochs=500)
 
 The second training operation performs 500 epochs.
 Training history from the previous operation is replaced.
@@ -196,7 +196,7 @@ Mylo provides optional inspection methods that allow users
 to explore how models learn and generate predictions.
 
 Inspection methods are designed to support independent
-learning without introducting unnecessary complexity into
+learning without introducing unnecessary complexity into
 the standard training and prediction workflow.
 
 Available information depends on the selected algorithm.
@@ -226,42 +226,6 @@ of the algorithm and its mathematical operations.
 
 Where applicable, users can inspect individual predictions,
 numerical calculations, and recorded training iterations.
-
-Training History
-~~~~~~~~~~~~~~~~
-
-The ``history()`` method provides organized access to 
-available training records.
-
-Optional pandas DataFrame conversion supports further
-analysis and experimentation.
-
-Training Snapshots 
-~~~~~~~~~~~~~~~~~~
-
-Detailed training snapshots are disabled by default.
-
-When enabled, snapshots preserve selected intermediate
-model states at a configurable recording interval.
-
-Depending on the algorithm, recorded information may
-include:
-
-- Iteration or epoch number.
-- Learned coefficients and intercepts.
-- Training loss.
-- Centroid positions.
-- Cluster assignments.
-
-The final training state is always included when 
-snapshot recording is enabled.
-
-Detailed recording may increase memory consumption.
-Users can adjust the recording interal to reduce
-storage requirements.
-
-Standard training and prediction remain available
-without enabling inspection features.
 
 Exceptions and Warnings
 -----------------------
@@ -312,6 +276,8 @@ necessarily prevent an operation from completing.
       - Base warning for Mylo-specific warnings.
     * - ``ConvergenceWarning``
       - An algorithm did not satisfy its convergence criterion.
+    * - ``UndefinedMetricWarning``
+      - A classification metric is mathematically undefined.
     
 Training failures preserve the state of the most recent 
 successful training operation.

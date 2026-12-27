@@ -1,3 +1,5 @@
+# Main configuration file that tells Sphinx how to build the documentation
+
 from importlib.metadata import version as get_version
 
 # -- Project information -----------------------------------------------------
@@ -12,10 +14,10 @@ version = ".".join(release.split(".")[:2])
 # -- General configuration ---------------------------------------------------
 
 extensions = [
-    "sphinx.ext.autodoc",
-    "sphinx.ext.napoleon",
-    "sphinx.ext.mathjax",
-    "sphinx.ext.viewcode",
+    "sphinx.ext.autodoc",  # Generates documentation from Python docstrings
+    "sphinx.ext.napoleon",  # Understands NumPy-style docstrings
+    "sphinx.ext.mathjax",  # Renders mathematical equations
+    "sphinx.ext.viewcode",  # Allows readers to view Python source code
 ]
 
 templates_path = ["_templates"]

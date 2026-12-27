@@ -1,3 +1,15 @@
+# Prevents unnecessary local files from appearing in the repo
+
+# Items being excluded:
+
+# - Virtual environments
+# - Python caches
+# - Generated package files
+# - Testing and formatting caches
+# - Generated documentation
+# - Editor configuration
+# - Environment vairables
+
 # Python cache files
 __pycache__/
 *.py[cod]
@@ -45,3 +57,7 @@ Thumbs.db
 
 # GitHub tooling
 .github/modernize/.runtime/
+
+# Private notes
+.notes/
+.notes.local.md
