@@ -2,6 +2,46 @@
 
 This file tracks notable changes to Mylo, starting with the newest release.
 
+## 0.2.0 - 2026-12-27
+
+Mylo's second public release introduces classification algorithms,
+feature standardization, classification metrics and educational
+model inspection tools.
+
+### Added
+
+- Train `KNearestNeighbors` for binary and multiclass classification
+  using Euclidean or Manhattan distance.
+- Support uniform and inverse-distance voting.
+- Inspect nearest neighbours and their distances using `kneighbors()`.
+- Train `LogisticRegression` for binary classification using
+  full-batch gradient descent.
+- Configure the learning rate, number of epochs and decision threshold.
+- Track binary cross-entropy loss after each training epoch using
+  `loss_history_`.
+- Estimate class probabilities using `predict_proba()` for both
+  classification algorithms.
+- Inspect trained classifiers using `summary()`, `show_shapes()`
+  and `explain()`.
+- Follow individual classification predictions through neighbour
+  voting, feature contributions, sigmoid calculations and
+  decision thresholds.
+- Standardize features using `StandardScaler` and reverse
+  transformations using `inverse_transform()`.
+- Evaluate classification performance using `accuracy_score()`,
+  `precision_score()`, `recall_score()`, `f1_score()` and
+  `confusion_matrix()`.
+- Provide mathematical explanations, executable examples and
+  API documentation for the new functionality.
+
+### Changed
+
+- Simplified existing model implementations, input validation
+  and evaluation metrics.
+- Streamlined the automated test suite and development configuration.
+- Updated model conventions and mathematical documentation.
+
+
 ## 0.1.0 — 2026-12-19
 
 Mylo's first public release introduces linear regression, regression

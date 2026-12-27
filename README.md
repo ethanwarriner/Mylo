@@ -82,19 +82,60 @@ print(f"Final training MSE = {iterative.loss_history_[-1]:.4f}")
 Try changing `epochs` to `10`. How close does `iterative.predict([7])`
 come to the least-squares prediction?
 
-## What's available in v0.1.0
+## Your first classification
+
+Can we predict whether a printing job will take less than 15 seconds?
+
+Using the same printing data from earlier, we'll label jobs that
+take less than 15 seconds as `short` and the remaining jobs as `long`.
+
+```python
+from mylo.classification import KNearestNeighbors
+
+pages = [1, 2, 4, 6, 8, 9]
+labels = ["short", "short", "short", "long", "long", "long"]
+
+model = KNearestNeighbors()
+model.train(pages, labels, k=3)
+
+predictions = model.predict([3, 7])
+print(predictions.tolist())
+```
+
+```text
+['short', 'long']
+```
+
+How did Mylo classify a three-page printing job?
+
+```python
+model.explain([3])
+```
+
+The three nearest examples contain two, four and one page.
+All three are labelled `short`, so the model predicts `short`.
+
+Try changing `k` or the training data and observe how the
+prediction changes.
+
+## What's available in v0.2.0
 
 Mylo is in alpha. Follow the [project milestones](https://github.com/ethanwarriner/Mylo/milestones)
 to see what's planned.
 
 | Feature | What you can do |
 | --- | --- |
-| Linear regression | Train with one or more features using least squares or gradient descent. |
-| Model inspection | View the fitted equation with `summary()`, check dimensions with `show_shapes()` and trace a prediction with `explain()`. |
-| Training progress | Display progress with `show_progress=True` and inspect the mean squared error (MSE) after each epoch with `loss_history_`. |
-| Model evaluation | Calculate MAE, MSE, RMSE and R². |
+| Linear regression | Predict numerical values using least squares or gradient descent. |
+| Logistic regression | Estimate class probabilities and classify samples using a configurable decision threshold. |
+| K-nearest neighbours | Classify samples using nearby examples, different distance metrics and voting strategies. |
+| Feature standardization | Standardize features using `StandardScaler` and reverse transformations with `inverse_transform()`. |
+| Model inspection | Explore learned parameters with `summary()`, inspect dimensions with `show_shapes()` and follow individual predictions with `explain()`. |
+| Training history | Track mean squared error or binary cross-entropy after each gradient descent update using `loss_history_`. |
+| Regression metrics | Calculate MAE, MSE, RMSE and R². |
+| Classification metrics | Calculate accuracy, precision, recall and F1 score, or construct a confusion matrix. |
 | Data splitting | Create reproducible training and test sets with `train_test_split()`. |
 | Input validation | Use Python lists, NumPy arrays or pandas objects and inspect how Mylo reshapes your inputs. |
+
 
 ## Philosophy
 

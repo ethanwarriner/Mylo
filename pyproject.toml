@@ -22,7 +22,7 @@ build-backend = "hatchling.build"       # Tells Python packaging tools which imp
 # This section describes the package to pip, PyPI, and other Python packaging tools
 [project]
 name = "mylo-ml"
-version = "0.1.0"
+version = "0.2.0"
 description = "An educational machine learning library built for understanding and experimentation."
 readme = "README.md"
 requires-python = ">=3.11"
