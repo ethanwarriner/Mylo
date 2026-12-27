@@ -15,18 +15,29 @@ def test_predict_before_training():
         LinearRegression().predict([[5]])
 
 
-def test_single_feature():
+@pytest.mark.parametrize(
+    "X, y, X_test",
+    [
+        ([1, 2, 3], [3, 5, 7], [4, 5]),
+        ([[1], [2], [3]], [[3], [5], [7]], [[4], [5]]),
+    ],
+    ids=["flat", "column"],
+)
+def test_single_feature(X, y, X_test):
+    """Fit y = 2x + 1 and return one prediction per sample for either input shape."""
     model = LinearRegression()
-    result = model.train([1, 2, 3, 4], [3, 5, 7, 9])
+    result = model.train(X, y)
 
     assert result is None
     assert model.n_features_ == 1
     assert model.feature_names_ is None
     assert model.loss_history_ == []
-
     np.testing.assert_allclose(model.coefficients_, [2])
     assert model.intercept_ == pytest.approx(1)
-    np.testing.assert_allclose(model.predict([5, 6]), [11, 13])
+
+    predictions = model.predict(X_test)
+    assert predictions.shape == (2,)
+    np.testing.assert_allclose(predictions, [9, 11])
 
 
 def test_multiple_features():
@@ -57,16 +68,6 @@ def test_noisy_data():
     assert model.intercept_ == pytest.approx(0.5)
     np.testing.assert_allclose(model.coefficients_, [2.5])
     np.testing.assert_allclose(model.predict([3]), [8])
-
-
-def test_column_targets():
-    model = LinearRegression()
-    model.train([[1], [2], [3]], [[3], [5], [7]])
-
-    predictions = model.predict([[4], [5]])
-
-    assert predictions.shape == (2,)
-    np.testing.assert_allclose(predictions, [9, 11])
 
 
 def test_duplicate_columns():
@@ -133,7 +134,7 @@ def test_pandas_alignment():
     model = LinearRegression()
     model.train(X, y)
 
-    assert list(model.feature_names_) == ["a", "b"]
+    assert model.feature_names_ == ("a", "b")
     np.testing.assert_allclose(model.predict(X), y)
 
     with pytest.raises(FeatureMismatchError):

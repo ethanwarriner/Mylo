@@ -1,4 +1,12 @@
-"""Shared input checks for Mylo models and metrics."""
+"""Check data before training, prediction and scoring.
+
+Training starts with validate_X_y. Prediction uses validate_X with the
+feature count and column names saved during training. Metrics use
+validate_regression_targets or validate_classification_targets.
+
+Each row of X describes one sample. Its target is the value at the
+same position in y. Check pandas labels before NumPy removes them.
+"""
 
 import numpy as np
 
@@ -6,22 +14,19 @@ from mylo.exceptions import FeatureMismatchError, InvalidShapeError
 
 
 def _as_numbers(values, message):
-    """Convert real-valued data without silently dropping an imaginary part."""
+    """Convert input data to float64 or raise ValueError with the supplied message."""
     try:
-        array = np.asarray(values)
-        if np.iscomplexobj(array):
-            raise ValueError("Complex numbers are unsupported.")
-        return np.asarray(array, dtype=np.float64)
+        return np.asarray(values, dtype=np.float64)
     except (ValueError, TypeError, OverflowError) as e:
         raise ValueError(message) from e
 
 
 def _check_indexes(left, right, names):
-    """Compare pandas indexes before conversion removes the row labels."""
+    """If both inputs have pandas indexes, require identical row labels in order."""
     left_index = getattr(left, "index", None)
     right_index = getattr(right, "index", None)
 
-    # Python lists also have an index method. Only pandas-like indexes have equals.
+    # Lists also have an index method. Only compare indexes that support equals.
     if hasattr(left_index, "equals") and hasattr(right_index, "equals"):
         if not left_index.equals(right_index):
             raise InvalidShapeError(
@@ -31,7 +36,7 @@ def _check_indexes(left, right, names):
 
 
 def get_feature_names(X):
-    """Return DataFrame column names in order, or None for unnamed input."""
+    """Return unique column names in order, or None for inputs without columns."""
     columns = getattr(X, "columns", None)
     if columns is None:
         return None
@@ -41,56 +46,22 @@ def get_feature_names(X):
 
 
 def validate_X(X, *, n_samples=None, n_features=None, feature_names=None):
-    """
-    Validate numerical features and return a two-dimensional matrix.
+    """Return a finite float64 matrix with samples in rows and features in columns.
 
-    Parameters
-    ----------
-    X : array-like of shape (n_samples,) or (n_samples, n_features)
-        Each row represents a sample. Each column represents a feature.
-    n_samples : int, optional
-        Expected number of samples, usually obtained from the targets.
-    n_features : int, optional
-        Expected number of features learned during training.
-    feature_names : sequence, optional
-        Training column names in order. Unnamed inputs are checked by position.
+    A flat list like [2, 5, 8] usually means three samples with one feature.
+    Read it as one row if there is one training target or the model expects
+    several features at prediction time. Keep explicit matrices as supplied.
 
-    Returns
-    -------
-    ndarray of shape (n_samples, n_features)
-        Validated features with dtype float64.
-
-    Raises
-    ------
-    InvalidShapeError
-        If the dimensions or sample count are invalid.
-    FeatureMismatchError
-        If feature counts or named columns are incompatible.
-    ValueError
-        If the values cannot be converted to finite real numbers.
-
-    Notes
-    -----
-    A flat input defaults to one feature per sample. A single target or
-    a known multi-feature model can identify it as one sample instead.
-    An explicit matrix keeps its original orientation.
+    Use n_samples to check the row count and n_features to check the column
+    count. Check named columns against feature_names in training order.
     """
     columns = get_feature_names(X)
 
-    if feature_names is not None:
-        expected = tuple(feature_names)
-
-        if n_features is None:
-            n_features = len(expected)
-
-        if n_features != len(expected):
+    if feature_names is not None and columns is not None:
+        if columns != tuple(feature_names):
             raise FeatureMismatchError(
-                "n_features must match the training column count."
-            )
-
-        if columns is not None and columns != expected:
-            raise FeatureMismatchError(
-                f"Expected columns {expected} in training order, but received {columns}."
+                f"Expected columns {feature_names} in training order, "
+                f"but received {columns}."
             )
 
     X = _as_numbers(
@@ -116,9 +87,9 @@ def validate_X(X, *, n_samples=None, n_features=None, feature_names=None):
         )
 
     if X.ndim == 1:
-        if n_samples == 1 or (
-            n_samples is None and n_features is not None and n_features > 1
-        ):
+        if n_samples == 1:
+            X = X.reshape(1, -1)
+        elif n_samples is None and n_features is not None and n_features > 1:
             X = X.reshape(1, -1)
         else:
             X = X.reshape(-1, 1)
@@ -137,7 +108,7 @@ def validate_X(X, *, n_samples=None, n_features=None, feature_names=None):
 
 
 def _target_vector(y, n_samples):
-    """Require a non-empty vector with exactly one target per sample."""
+    """Return a nonempty 1D vector with exactly one target per sample."""
     if y.size == 0:
         raise InvalidShapeError("y must contain at least one target value.")
 
@@ -160,28 +131,7 @@ def _target_vector(y, n_samples):
 
 
 def validate_regression_y(y, *, n_samples=None):
-    """
-    Validate one finite numerical target per regression sample.
-
-    Parameters
-    ----------
-    y : array-like of shape (n_samples,) or (n_samples, 1)
-        Target values. A single column is converted to a 1D array.
-    n_samples : int, optional
-        Expected number of samples in X.
-
-    Returns
-    -------
-    ndarray of shape (n_samples,)
-        Validated target values with dtype float64.
-
-    Raises
-    ------
-    InvalidShapeError
-        If y is empty, has an invalid shape, or has the wrong target count.
-    ValueError
-        If y cannot be converted to finite real numbers.
-    """
+    """Return one finite float64 target per sample in a 1D array."""
     y = _as_numbers(
         y, "Each regression target must be a real number or convertible to one."
     )
@@ -195,27 +145,10 @@ def validate_regression_y(y, *, n_samples=None):
 
 
 def validate_classification_y(y, *, n_samples=None):
-    """
-    Validate one class label per sample without encoding the classes.
+    """Return one label per sample, keeping strings, booleans and numbers separate.
 
-    Parameters
-    ----------
-    y : array-like of shape (n_samples,) or (n_samples, 1)
-        Labels from one family of values: strings, real numbers, or booleans.
-    n_samples : int, optional
-        Expected number of samples in X.
-
-    Returns
-    -------
-    ndarray of shape (n_samples,)
-        Labels in their original order. Numeric-looking strings stay strings.
-
-    Raises
-    ------
-    InvalidShapeError
-        If y is empty, has an invalid shape, or has the wrong target count.
-    ValueError
-        If labels are blank, missing, non-finite, mixed, or unsupported.
+    Keep numeric-looking strings such as "001" intact. Reject blank labels,
+    missing values and mixtures such as [True, 1].
     """
     # Preserve mixed Python types until we can check them. Otherwise NumPy
     # could quietly turn [1, "cat"] into ["1", "cat"].
@@ -230,6 +163,7 @@ def validate_classification_y(y, *, n_samples=None):
     if all(isinstance(label, (bool, np.bool_)) for label in y):
         return np.asarray(y, dtype=bool)
 
+    # Python counts True and False as integers. Reject them in numeric labels.
     for label in y:
         if isinstance(label, (bool, np.bool_)) or not isinstance(
             label, (int, float, np.integer, np.floating)
@@ -242,7 +176,7 @@ def validate_classification_y(y, *, n_samples=None):
         if isinstance(label, (float, np.floating)) and not np.isfinite(label):
             raise ValueError("Class labels cannot contain NaN or infinity.")
 
-    # A shared floating-point dtype can round large integer labels.
+    # Mixing integers and floats can round two distinct class labels into one.
     original = y.tolist()
     labels = np.asarray(original)
 
@@ -253,11 +187,9 @@ def validate_classification_y(y, *, n_samples=None):
 
 
 def validate_X_y(X, y, *, task):
-    """
-    Validate paired training inputs and return the feature matrix and targets.
+    """Pair each training row with a target for regression or classification.
 
-    Set task to 'regression' or 'classification'. When both inputs have
-    pandas indexes, their labels and order must match before conversion.
+    Check y first so its length tells us how many rows a flat X represents.
     """
     _check_indexes(X, y, "X and y")
 
@@ -268,14 +200,13 @@ def validate_X_y(X, y, *, task):
     else:
         raise ValueError("task must be 'regression' or 'classification'.")
 
-    # The target count resolves the orientation of a flat feature array.
     features = validate_X(X, n_samples=targets.size)
 
     return features, targets
 
 
 def validate_regression_targets(y_true, y_pred):
-    """Return two aligned 1D float arrays for a regression metric."""
+    """Return equal-length vectors so each error compares just one pair of values."""
     _check_indexes(y_true, y_pred, "y_true and y_pred")
 
     actual = validate_regression_y(y_true)
@@ -285,7 +216,7 @@ def validate_regression_targets(y_true, y_pred):
 
 
 def _label_kind(labels):
-    """Classify a validated vector by the kind of label it contains."""
+    """Treat integers and floats as numbers, distinct from strings and booleans."""
     if np.issubdtype(labels.dtype, np.str_):
         return "string"
 
@@ -296,7 +227,7 @@ def _label_kind(labels):
 
 
 def validate_classification_targets(y_true, y_pred):
-    """Return aligned 1D labels of the same kind for a classification metric."""
+    """Pair labels of the same kind even if the predicted classes differ."""
     _check_indexes(y_true, y_pred, "y_true and y_pred")
 
     actual = validate_classification_y(y_true)

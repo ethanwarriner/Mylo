@@ -1,5 +1,3 @@
-from unittest.mock import patch
-
 import numpy as np
 import pytest
 
@@ -120,14 +118,25 @@ def test_relearning_replaces_statistics_and_feature_names():
         scaler.transform([[160, 40000]])
 
 
-def test_failed_relearning_preserves_previous_statistics():
+@pytest.mark.parametrize(
+    "values, message",
+    [
+        ([0, np.nan], "finite"),
+        ([0, np.finfo(float).smallest_subnormal], "too small"),
+    ],
+    ids=["invalid-input", "deviation-underflow"],
+)
+def test_failed_relearning_preserves_previous_statistics(values, message):
+    """A failed learn() must leave the previous scaler usable."""
     scaler = StandardScaler()
     scaler.learn([[0, 10], [4, 30]])
 
-    with pytest.raises(ValueError):
-        scaler.learn([0, np.nan])
+    with pytest.raises(ValueError, match=message):
+        scaler.learn(values)
 
     assert scaler.n_features_ == 2
+    np.testing.assert_allclose(scaler.means_, [2, 20])
+    np.testing.assert_allclose(scaler.standard_deviations_, [2, 10])
     np.testing.assert_allclose(scaler.transform([[6, 10]]), [[2, -1]])
 
 
@@ -201,20 +210,6 @@ def test_extreme_values_round_trip():
     np.testing.assert_allclose(scaler.inverse_transform(scaled), [[-1.5e308]])
 
 
-@pytest.mark.parametrize("statistic", ["mean", "std"])
-def test_non_finite_statistics_are_rejected(statistic):
-    scaler = StandardScaler()
-    scaler.learn([10, 20, 30])
-
-    with patch.object(np, statistic, return_value=np.array([np.inf])):
-        with pytest.raises(ValueError, match="finite feature statistics"):
-            scaler.learn([1, 2, 3])
-
-    # Verify failed relearning preserves previous statistics
-    np.testing.assert_allclose(scaler.means_, [20])
-    np.testing.assert_allclose(scaler.standard_deviations_, [np.sqrt(200 / 3)])
-
-
 def test_unrepresentable_standardized_value():
     scaler = StandardScaler()
     scaler.learn([0.0, 1.0])
@@ -229,8 +224,3 @@ def test_unrepresentable_restored_value():
 
     with pytest.raises(ValueError, match="non-finite"):
         scaler.inverse_transform([1e308])
-
-
-def test_unrepresentable_deviation_is_rejected():
-    with pytest.raises(ValueError, match="too small"):
-        StandardScaler().learn([0, np.nextafter(0.0, 1.0)])

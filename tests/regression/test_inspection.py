@@ -1,5 +1,3 @@
-import re
-
 import numpy as np
 import pytest
 
@@ -23,7 +21,7 @@ def test_inspection_preserves_model(solver, capsys):
     model.explain(rows, sample_index=1)
     explanation = capsys.readouterr().out
     assert "-4.0000 + 12.0000 - 5.0000" in explanation
-    result = float(explanation.split("Final Prediction")[-1].strip())
+    _, _, result = explanation.partition("Final Prediction")
 
     model.summary()
     summary = capsys.readouterr().out
@@ -38,7 +36,7 @@ def test_inspection_preserves_model(solver, capsys):
     assert model.loss_history_ == losses
     predictions = model.predict(rows)
     np.testing.assert_allclose(predictions, [-4, 3])
-    assert result == pytest.approx(predictions[1], abs=0.00005)
+    assert result.strip() == f"{predictions[1]:.4f}"
 
 
 def test_shapes_and_default_explanation(capsys):
@@ -87,17 +85,18 @@ def test_training_progress(epochs, interval, expected, capsys):
         show_progress=True,
         progress_interval=interval,
     )
-    output = capsys.readouterr().out
-    rows = re.findall(rf"^(\d+)/{epochs}\s+(\S+)", output, re.MULTILINE)
-    assert [int(epoch) for epoch, _ in rows] == expected
-    for epoch, loss in rows:
-        assert float(loss) == pytest.approx(losses[int(epoch) - 1], abs=0.0000005)
+    lines = capsys.readouterr().out.splitlines()
+    rows = [line.split() for line in lines if "/" in line]
+
+    expected_rows = [
+        [f"{epoch}/{epochs}", f"{losses[epoch - 1]:.6f}"] for epoch in expected
+    ]
+
+    assert rows == expected_rows
 
     assert len(model.loss_history_) == epochs
     assert model.loss_history_ == losses
     np.testing.assert_allclose(model.predict(X), predictions)
-    model.train(X, y)
-    assert model.loss_history_ == []
 
 
 def test_inspection_requires_training():

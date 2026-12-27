@@ -15,41 +15,28 @@ def test_first_update():
     assert model.loss_history_ == pytest.approx([1.685])
 
 
-def test_gradients_against_finite_differences():
-    X = np.array([[1, 2], [0, -1], [3, 1]], dtype=float)
-    y = np.array([3, 5, 2])
-    rate = 0.1
+def test_first_update_multiple_features():
+    """Check that each feature gets its own weight update."""
+    X = [[1, 2], [0, -1], [3, 1]]
+    y = [3, 5, 2]
 
     model = LinearRegression()
-    model.train(X, y, solver="gradient_descent", learning_rate=rate, epochs=1)
+    model.train(X, y, solver="gradient_descent", learning_rate=0.15, epochs=1)
 
-    # Starting from zero, the first update is -rate times the gradient.
-    gradient = -np.append(model.coefficients_, model.intercept_) / rate
-
-    def loss(params):
-        predictions = X @ params[:-1] + params[-1]
-        return np.mean((predictions - y) ** 2)
-
-    # Nudge one parameter at a time in both directions.
-    h = 1e-5
-    steps = h * np.eye(X.shape[1] + 1)
-    numerical = [(loss(step) - loss(-step)) / (2 * h) for step in steps]
-
-    np.testing.assert_allclose(gradient, numerical, atol=1e-7)
+    # From zero, the first update uses 2 * learning_rate / n_samples = 0.1.
+    np.testing.assert_allclose(model.coefficients_, [0.9, 0.3])
+    assert model.intercept_ == pytest.approx(1.0)
 
 
 def test_convergence_and_loss_history():
     X = np.array([[-1, 0], [1, 0], [0, -1], [0, 1], [0, 0]])
     y = np.array([3, 7, 8, 2, 6])
 
-    reference = LinearRegression()
-    reference.train(X, y)
-
     model = LinearRegression()
     model.train(X, y, solver="gradient_descent", learning_rate=0.1, epochs=300)
 
-    np.testing.assert_allclose(model.coefficients_, reference.coefficients_)
-    assert model.intercept_ == pytest.approx(reference.intercept_)
+    np.testing.assert_allclose(model.coefficients_, [2, -3])
+    assert model.intercept_ == pytest.approx(5.2)
 
     assert len(model.loss_history_) == 300
     assert np.isfinite(model.loss_history_).all()
@@ -98,7 +85,7 @@ def test_overflow_preserves_previous_model(rate):
     model = LinearRegression()
     model.train([1, 2], [3, 5], solver="gradient_descent", epochs=5)
 
-    before = model.predict([3]).copy()
+    before = model.predict([3])
     history = model.loss_history_.copy()
 
     with pytest.raises(FloatingPointError, match="epoch"):

@@ -1,19 +1,18 @@
-def test_mylo_import():
-    import mylo
+"""Verify Mylo's public subpackages."""
 
-    assert mylo.__name__ == "mylo"
+import mylo
 
 
+# Verify that every expected subpackage is accessible through Mylo and included in its public exports
 def test_subpackage_access():
-    import mylo
+    packages = [
+        "classification",
+        "metrics",
+        "model_selection",
+        "preprocessing",
+        "regression",
+    ]
 
-    assert mylo.regression.__name__ == "mylo.regression"
-    assert mylo.metrics.__name__ == "mylo.metrics"
-    assert mylo.model_selection.__name__ == "mylo.model_selection"
-
-
-def test_public_exports():
-    import mylo
-
-    for name in ["regression", "metrics", "model_selection"]:
+    for name in packages:
+        assert hasattr(mylo, name)
         assert name in mylo.__all__

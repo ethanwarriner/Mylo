@@ -7,7 +7,8 @@ from mylo.exceptions import InvalidParameterError, InvalidShapeError
 
 
 def _stratified_indices(labels, n_test, rng):
-    """Return training and testing row positions with every class in both."""
+    """Split row indices while preserving class proportions and keeping
+    every class represented in both sets."""
 
     classes, class_indices, class_counts = np.unique(
         labels, return_inverse=True, return_counts=True
@@ -34,29 +35,19 @@ def _stratified_indices(labels, n_test, rng):
     # Guarantee at least one sample per class in each set
     test_counts = np.clip(test_counts, 1, class_counts - 1)
 
-    # Calculate how far each class is from its ideal allocation
-    remainders = ideal_test_counts - test_counts
-    remaining_samples = n_test - test_counts.sum()
+    # Add a sample to the most underrepresented eligible class
+    while test_counts.sum() < n_test:
+        can_add = test_counts < class_counts - 1
+        deficits = ideal_test_counts - test_counts
+        index = np.argmax(np.where(can_add, deficits, -np.inf))
+        test_counts[index] += 1
 
-    # Distribute any missing test samples
-    while remaining_samples > 0:
-        can_add = test_counts < (class_counts - 1)
-        masked_remainders = np.where(can_add, remainders, -np.inf)
-        largest_index = np.argmax(masked_remainders)
-
-        test_counts[largest_index] += 1
-        remainders[largest_index] -= 1
-        remaining_samples -= 1
-
-    # Remove any excess test samples
-    while remaining_samples < 0:
+    # Remove a sample from the most overrepresented eligible class
+    while test_counts.sum() > n_test:
         can_remove = test_counts > 1
-        masked_remainders = np.where(can_remove, remainders, np.inf)
-        smallest_index = np.argmin(masked_remainders)
-
-        test_counts[smallest_index] -= 1
-        remainders[smallest_index] += 1
-        remaining_samples += 1
+        excess = test_counts - ideal_test_counts
+        index = np.argmax(np.where(can_remove, excess, -np.inf))
+        test_counts[index] -= 1
 
     # Collect training and testing indices
     train_indices = []
@@ -78,7 +69,7 @@ def _stratified_indices(labels, n_test, rng):
 
 
 def _take_rows(data, indices):
-    """Select rows by position while preserving the input container."""
+    """Extract selected rows while preserving the original data type."""
 
     if hasattr(data, "iloc"):
         return data.iloc[indices]
@@ -99,92 +90,63 @@ def train_test_split(
     stratify=None,
 ):
     r"""
-    Split a dataset into training and testing sets.
+    Split features and targets into training and testing sets.
 
     Parameters
     ----------
-    X : array-like of shape (n_samples, n_features) or (n_samples,)
-        Input feature data.
+    X : array-like
+        Input features.
 
-    y : array-like of shape (n_samples,)
-        Target values corresponding to each sample.
+    y : array-like
+        Corresponding target values.
 
     test_size : float or int, default=0.2
-        If a float, the proportion of samples reserved for testing.
-        Must be strictly between 0 and 1.
-
-        If an integer, the exact number of samples reserved for testing.
+        Proportion or number of samples reserved for testing.
 
     shuffle : bool, default=True
-        Whether to shuffle samples before splitting.
+        Shuffle observations before splitting.
 
     random_state : int or None, default=None
-        Seed used by the random number generator.
-        Providing the same integer produces reproducible splits.
+        Random seed for reproducible splits.
 
     stratify : array-like of shape (n_samples,) or None, default=None
-        Class labels used to approximately preserve class proportions
-        across the training and testing sets.
-
+        Class labels used to preserve class proportions.
         Requires shuffle=True.
 
     Returns
     -------
-    X_train : array-like
-        Training features.
-
-    y_train : array-like
-        Training targets.
-
-    X_test : array-like
-        Testing features.
-
-    y_test : array-like
-        Testing targets.
+    X_train, y_train, X_test, y_test
+        Training and testing features and targets.
 
     Raises
     ------
     InvalidShapeError
-        If input sample counts or pandas indexes do not match.
+        If sample counts or pandas indexes do not match.
 
     InvalidParameterError
-        If the test size is invalid or the requested stratified
-        split is impossible.
+        If the requested split is invalid or impossible.
 
     ValueError
         If stratification labels contain invalid values.
 
     Notes
     -----
-    When test_size is a fraction, the number of testing samples
-    is calculated as
+    For a testing proportion :math:`p` and :math:`n` samples,
+    the number of testing observations is
 
     .. math::
 
-        n_{\text{test}} = \lceil n \cdot p \rceil
+        n_{\text{test}} = \lceil np \rceil
 
-    where :math:`n` is the total number of samples and
-    :math:`p` is the requested testing proportion.
-
-    The remaining samples form the training set.
+    For stratified splitting, the ideal number of testing
+    observations from each class is
 
     .. math::
 
-        n_{\text{train}} = n - n_{\text{test}}
+        t_i = \frac{n_i}{n} n_{\text{test}}
 
-    For stratified splitting, the ideal number of testing samples
-    belonging to class :math:`i` is
-
-    .. math::
-
-        t_i = \frac{n_i}{n} \cdot n_{\text{test}}
-
-    where :math:`n_i` is the number of samples belonging to
-    class :math:`i`.
-
-    Integer allocations are adjusted to achieve the requested test
-    size while preserving at least one sample from each class in
-    both sets.
+    where :math:`n_i` is the number of observations in class
+    :math:`i`.
 
     Examples
     --------
@@ -193,29 +155,9 @@ def train_test_split(
     >>> from mylo.model_selection import train_test_split
     >>> X = [1, 2, 3, 4, 5]
     >>> y = [2, 4, 6, 8, 10]
-    >>> X_train, y_train, X_test, y_test = train_test_split(
-    ...     X, y, test_size=0.4, shuffle=False
-    ... )
-    >>> X_train
-    [1, 2, 3]
-    >>> y_train
-    [2, 4, 6]
-    >>> X_test
-    [4, 5]
-    >>> y_test
-    [8, 10]
-
-    Create a reproducible stratified split.
-
-    >>> X = [1, 2, 3, 4, 5, 6]
-    >>> y = ["cat", "dog", "cat", "dog", "cat", "dog"]
-    >>> X_train, y_train, X_test, y_test = train_test_split(
-    ...     X, y, test_size=2, random_state=42, stratify=y
-    ... )
-    >>> sorted(y_test)
-    ['cat', 'dog']
+    >>> train_test_split(X, y, test_size=0.4, shuffle=False)
+    ([1, 2, 3], [2, 4, 6], [4, 5], [8, 10])
     """
-    """Return X_train, y_train, X_test, y_test in that order."""
 
     n_samples = len(X)
 
@@ -261,13 +203,9 @@ def train_test_split(
 
     # Regular split
     else:
-        if shuffle:
-            indices = rng.permutation(n_samples)
-        else:
-            indices = np.arange(n_samples)
+        indices = rng.permutation(n_samples) if shuffle else np.arange(n_samples)
 
         n_train = n_samples - n_test
-
         train_indices = indices[:n_train]
         test_indices = indices[n_train:]
 

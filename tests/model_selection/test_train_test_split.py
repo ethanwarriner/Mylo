@@ -69,15 +69,15 @@ def test_stratified_split(counts, size, expected):
 
 @pytest.mark.parametrize("stratified", [False, True])
 def test_reproducibility(stratified):
-    X = np.arange(20)
-    y = X % 2
+    """The same random seed should produce identical splits."""
+    X = list(range(20))
+    y = [0, 1] * 10
     labels = y if stratified else None
 
     first = train_test_split(X, y, stratify=labels, random_state=42)
     second = train_test_split(X, y, stratify=labels, random_state=42)
 
-    for a, b in zip(first, second, strict=True):
-        np.testing.assert_array_equal(a, b)
+    assert first == second
 
 
 @pytest.mark.parametrize(
@@ -85,12 +85,9 @@ def test_reproducibility(stratified):
     [0, -1, 4, 0.99, 1.0, 1.5, True, "0.2", None],
 )
 def test_invalid_test_size(size):
+    """Reject invalid testing proportions and sample counts."""
     with pytest.raises(InvalidParameterError):
-        train_test_split(
-            [1, 2, 3, 4],
-            [5, 6, 7, 8],
-            test_size=size,
-        )
+        train_test_split([1, 2, 3, 4], [5, 6, 7, 8], test_size=size)
 
 
 def test_mismatched_lengths():
