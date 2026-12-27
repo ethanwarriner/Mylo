@@ -79,6 +79,7 @@ Classification
    :maxdepth: 2
 
    classification/knn
+   classification/logistic_regression
 
 Metrics
 -------
