@@ -287,5 +287,4 @@ API Reference
 -------------
 
 .. autoclass:: mylo.classification.KNearestNeighbors
-   :members: train, predict, predict_proba, kneighbors, summary
-   :undoc-members:
+   :members:
