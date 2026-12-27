@@ -66,7 +66,10 @@ describe('Direct website navigation', () => {
     renderRoute('/learn')
 
     expect(
-      screen.getByRole('heading', { level: 1, name: 'Learn' }),
+      screen.getByRole('heading', {
+        level: 1,
+        name: 'Learn with Mylo',
+      }),
     ).toBeDefined()
   })
 
@@ -90,7 +93,7 @@ describe('Direct website navigation', () => {
     renderRoute('/about')
 
     expect(
-      screen.getByRole('heading', { level: 1, name: 'About Mylo' }),
+      screen.getByRole('heading', { level: 1, name: 'Why I built Mylo' }),
     ).toBeDefined()
   })
 
@@ -153,7 +156,10 @@ describe('Browser history navigation', () => {
     expect(window.location.hash).toBe('#/learn')
 
     expect(
-      screen.getByRole('heading', { level: 1, name: 'Learn' }),
+      screen.getByRole('heading', {
+        level: 1,
+        name: 'Learn with Mylo',
+      }),
     ).toBeDefined()
   })
 

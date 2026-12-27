@@ -1,0 +1,318 @@
+/* Main About page */
+.about-page {
+  padding-block: var(--space-8) var(--space-16);
+}
+
+/* About page content layout */
+.about-page__container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+/* Introduction and illustration layout */
+.about-page__hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-8);
+
+  padding-bottom: var(--space-8);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* Personal introduction and motivation */
+.about-page__introduction {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-5);
+
+  min-width: 0;
+}
+
+/* About page label */
+.about-page__label {
+  color: var(--color-link);
+
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-snug);
+}
+
+/* Main About page heading */
+.about-page__introduction h1 {
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-extrabold);
+  line-height: var(--line-height-tight);
+}
+
+/* Mylo spectrum gradient */
+.about-page__brand {
+  background-image: linear-gradient(
+    110deg,
+    var(--color-coral),
+    var(--color-orange),
+    var(--color-yellow)
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* Improve gradient readability in light mode */
+[data-theme='light'] .about-page__brand {
+  background-image: linear-gradient(
+    110deg,
+    var(--color-math-error),
+    var(--color-math-bias),
+    var(--color-math-prediction)
+  );
+}
+
+/* Preserve heading visibility in high-contrast modes */
+@media (forced-colors: active) {
+  .about-page__brand {
+    background-image: none;
+    color: CanvasText;
+  }
+}
+
+/* Personal introductory statement */
+.about-page__personal-introduction {
+  color: var(--color-text-primary);
+
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-normal);
+}
+
+/* Personal story and motivation */
+.about-page__story {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+
+  max-width: var(--width-prose);
+}
+
+/* Personal story paragraphs */
+.about-page__story p {
+  color: var(--color-text-secondary);
+
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-relaxed);
+}
+
+/* Educational workspace illustration */
+.about-page__illustration {
+  display: grid;
+  place-items: center;
+
+  width: 100%;
+  min-width: 0;
+}
+
+/* Avoid unnecessary spacing before the illustration is added */
+.about-page__illustration:empty {
+  display: none;
+}
+
+/* Responsive illustration sizing */
+.about-page__illustration > svg,
+.about-page__illustration > img {
+  display: block;
+
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Purpose and educational philosophy layout */
+.about-page__principles {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+}
+
+/* Individual educational principle */
+.about-page__principle {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+
+  min-width: 0;
+}
+
+/* Purpose and philosophy headings */
+.about-page__principle h2 {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+}
+
+/* Purpose and philosophy descriptions */
+.about-page__principle p {
+  max-width: var(--width-prose);
+
+  color: var(--color-text-secondary);
+
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-relaxed);
+}
+
+/* Author and project information layout */
+.about-page__information {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+}
+
+/* Individual information sections */
+.about-page__author,
+.about-page__project {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+
+  min-width: 0;
+}
+
+/* Author name and project information headings */
+.about-page__author h2,
+.about-page__project h2 {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-snug);
+}
+
+/* Project development status */
+.about-page__project p {
+  color: var(--color-text-secondary);
+
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-relaxed);
+}
+
+/* Project resource links */
+.about-page__resources {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
+}
+
+/* Author and project links */
+.about-page__author a,
+.about-page__resources a {
+  font-weight: var(--font-weight-medium);
+}
+
+/* Project licence information */
+.about-page__resources span {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+/* Tablet screens */
+@media (min-width: 48rem) {
+  .about-page {
+    padding-block: var(--space-10) var(--space-16);
+  }
+
+  .about-page__container {
+    gap: var(--space-10);
+  }
+
+  .about-page__hero {
+    padding-bottom: var(--space-10);
+  }
+
+  .about-page__label {
+    font-size: var(--font-size-xl);
+  }
+
+  .about-page__introduction h1 {
+    font-size: var(--font-size-5xl);
+  }
+
+  .about-page__personal-introduction {
+    font-size: var(--font-size-xl);
+  }
+
+  .about-page__story {
+    gap: var(--space-6);
+  }
+
+  .about-page__story p {
+    font-size: var(--font-size-lg);
+  }
+
+  .about-page__principles,
+  .about-page__information {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-10);
+  }
+
+  .about-page__principle h2 {
+    font-size: var(--font-size-3xl);
+  }
+
+  .about-page__principle p {
+    font-size: var(--font-size-lg);
+  }
+
+  .about-page__author h2,
+  .about-page__project h2 {
+    font-size: var(--font-size-2xl);
+  }
+}
+
+/* Desktop screens */
+@media (min-width: 64rem) {
+  .about-page {
+    padding-block: var(--space-12) var(--space-16);
+  }
+
+  .about-page__container {
+    gap: var(--space-12);
+  }
+
+  .about-page__hero {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: var(--space-10);
+    padding-bottom: var(--space-12);
+  }
+
+  .about-page__introduction {
+    gap: var(--space-6);
+  }
+
+  .about-page__introduction h1 {
+    font-size: var(--font-size-6xl);
+  }
+
+  .about-page__principles,
+  .about-page__information {
+    gap: var(--space-12);
+  }
+
+  .about-page__principle h2 {
+    font-size: var(--font-size-4xl);
+  }
+}
+
+/* Large desktop screens */
+@media (min-width: 80rem) {
+  .about-page__hero {
+    gap: var(--space-12);
+  }
+
+  .about-page__principles,
+  .about-page__information {
+    gap: var(--space-16);
+  }
+}

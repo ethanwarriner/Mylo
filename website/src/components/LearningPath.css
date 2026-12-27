@@ -1,0 +1,375 @@
+/* Learning path layout */
+.learning-path {
+  --path-number-size: var(--space-8);
+  --path-category-gap: var(--space-3);
+  --path-summary-height: var(--space-12);
+
+  min-width: 0;
+}
+
+/* Learning path heading */
+.learning-path__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+/* Ordered category list */
+.learning-path__categories {
+  display: flex;
+  flex-direction: column;
+  gap: var(--path-category-gap);
+
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Individual learning category */
+.learning-path__category {
+  --category-color: var(--color-primary);
+
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--path-number-size) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-3);
+}
+
+/* Category spectrum colours */
+.learning-path__category[data-category='foundations'] {
+  --category-color: var(--color-coral);
+}
+
+.learning-path__category[data-category='preparing-data'] {
+  --category-color: var(--color-orange);
+}
+
+.learning-path__category[data-category='regression'] {
+  --category-color: var(--color-yellow);
+}
+
+.learning-path__category[data-category='classification'] {
+  --category-color: var(--color-purple);
+}
+
+.learning-path__category[data-category='evaluation'] {
+  --category-color: var(--color-pink);
+}
+
+.learning-path__category[data-category='neural-networks'] {
+  --category-color: var(--color-teal);
+}
+
+/* Connect consecutive category numbers */
+.learning-path__category:not(:last-child)::before {
+  content: '';
+
+  position: absolute;
+  top: calc(var(--path-summary-height) / 2);
+  left: calc(var(--path-number-size) / 2 - 1px);
+
+  width: 2px;
+  height: calc(100% + var(--path-category-gap));
+
+  background-color: var(--color-border-strong);
+  pointer-events: none;
+}
+
+/* Numbered category circles */
+.learning-path__number {
+  position: relative;
+
+  display: grid;
+  place-items: center;
+
+  width: var(--path-number-size);
+  height: var(--path-number-size);
+  margin-top: calc((var(--path-summary-height) - var(--path-number-size)) / 2);
+
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+
+  border: 3px solid var(--category-color);
+  border-radius: var(--radius-circle);
+
+  font-family: var(--font-heading);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+}
+
+/* Expandable category card */
+.learning-path__details {
+  min-width: 0;
+
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+/* Expanded category appearance */
+.learning-path__details[open] {
+  border-color: var(--color-border-strong);
+}
+
+/* Interactive category heading */
+.learning-path__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+
+  min-height: var(--path-summary-height);
+  padding: var(--space-3) var(--space-4);
+
+  border-radius: var(--radius-md);
+  list-style: none;
+  cursor: pointer;
+
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+/* Remove the default disclosure marker in Safari */
+.learning-path__summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Category title */
+.learning-path__category-title {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-snug);
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+}
+
+/* Category expansion indicator */
+.learning-path__chevron {
+  flex-shrink: 0;
+  color: var(--color-text-secondary);
+
+  transition:
+    transform var(--duration-normal) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+/* Rotate the indicator when the category is expanded */
+.learning-path__details[open]
+  > .learning-path__summary
+  .learning-path__chevron {
+  transform: rotate(180deg);
+}
+
+/* Lessons within an expanded category */
+.learning-path__lessons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+
+  margin: 0;
+  padding: 0 var(--space-2) var(--space-2);
+  list-style: none;
+}
+
+/* Individual lesson selection button */
+.learning-path__lesson {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--space-3);
+
+  background-color: transparent;
+  color: var(--color-text-secondary);
+
+  border: none;
+  border-left: 3px solid transparent;
+  border-radius: var(--radius-sm);
+
+  text-align: left;
+  cursor: pointer;
+
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+/* Lesson title */
+.learning-path__lesson-title {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-normal);
+  overflow-wrap: anywhere;
+}
+
+/* Selected lesson */
+.learning-path__lesson[aria-pressed='true'] {
+  background-color: color-mix(
+    in srgb,
+    var(--color-link) 12%,
+    var(--color-surface)
+  );
+
+  color: var(--color-link);
+  border-left-color: var(--color-link);
+}
+
+/* Emphasize the selected lesson title */
+.learning-path__lesson[aria-pressed='true'] .learning-path__lesson-title {
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Estimated lesson duration */
+.learning-path__duration {
+  flex-shrink: 0;
+
+  color: var(--color-text-secondary);
+
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-regular);
+}
+
+/* Upcoming lesson indicator */
+.learning-path__upcoming {
+  flex-shrink: 0;
+
+  color: var(--color-text-secondary);
+
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Categories without scheduled lessons */
+.learning-path__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+
+  padding: 0 var(--space-4) var(--space-4);
+}
+
+/* Empty category description */
+.learning-path__empty p {
+  color: var(--color-text-secondary);
+
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+}
+
+/* Pointer interactions */
+@media (hover: hover) {
+  .learning-path__details:hover {
+    border-color: var(--color-border-strong);
+  }
+
+  .learning-path__summary:hover {
+    background-color: var(--color-surface-elevated);
+  }
+
+  .learning-path__summary:hover .learning-path__chevron {
+    color: var(--color-text-primary);
+  }
+
+  .learning-path__lesson[aria-pressed='false']:hover {
+    background-color: var(--color-surface-elevated);
+    color: var(--color-text-primary);
+  }
+
+  .learning-path__lesson[aria-pressed='true']:hover {
+    background-color: color-mix(
+      in srgb,
+      var(--color-link) 16%,
+      var(--color-surface)
+    );
+  }
+}
+
+/* Keep keyboard focus indicators inside the category cards */
+.learning-path__summary:focus-visible,
+.learning-path__lesson:focus-visible {
+  outline-offset: -3px;
+}
+
+/* Preserve selection visibility in high-contrast modes */
+@media (forced-colors: active) {
+  .learning-path__lesson[aria-pressed='true'] {
+    border-left-color: Highlight;
+  }
+}
+
+/* Tablet and larger screens */
+@media (min-width: 48rem) {
+  .learning-path {
+    --path-number-size: var(--space-10);
+    --path-category-gap: var(--space-4);
+    --path-summary-height: 3.5rem;
+  }
+
+  .learning-path__category {
+    gap: var(--space-4);
+  }
+
+  .learning-path__number {
+    font-size: var(--font-size-lg);
+    border-width: 4px;
+  }
+
+  .learning-path__summary {
+    padding-inline: var(--space-5);
+  }
+
+  .learning-path__category-title {
+    font-size: var(--font-size-xl);
+  }
+
+  .learning-path__lessons {
+    padding: 0 var(--space-3) var(--space-3);
+  }
+
+  .learning-path__lesson {
+    padding-inline: var(--space-4);
+  }
+
+  .learning-path__lesson-title {
+    font-size: var(--font-size-md);
+  }
+
+  .learning-path__empty {
+    padding: 0 var(--space-5) var(--space-5);
+  }
+}
+
+/* Desktop screens */
+@media (min-width: 64rem) {
+  .learning-path {
+    --path-number-size: var(--space-12);
+    --path-summary-height: 4rem;
+  }
+
+  .learning-path__category {
+    gap: var(--space-6);
+  }
+
+  .learning-path__number {
+    font-size: var(--font-size-xl);
+  }
+
+  .learning-path__category-title {
+    font-size: var(--font-size-2xl);
+  }
+}

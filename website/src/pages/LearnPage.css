@@ -1,0 +1,197 @@
+/* Main learning page */
+.learn-page {
+  padding-block: var(--space-8) var(--space-16);
+}
+
+/* Learning page content layout */
+.learn-page__container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+/* Learning page header */
+.learn-page__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+
+  padding-bottom: var(--space-8);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* Learning page introduction */
+.learn-page__introduction {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* Main learning page heading */
+.learn-page__introduction h1 {
+  font-weight: var(--font-weight-extrabold);
+  line-height: var(--line-height-tight);
+}
+
+/* Mylo spectrum gradient */
+.learn-page__brand {
+  background-image: linear-gradient(
+    110deg,
+    var(--color-coral),
+    var(--color-orange),
+    var(--color-yellow)
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* Improve gradient readability in light mode */
+[data-theme='light'] .learn-page__brand {
+  background-image: linear-gradient(
+    110deg,
+    var(--color-math-error),
+    var(--color-math-bias),
+    var(--color-math-prediction)
+  );
+}
+
+/* Preserve heading visibility in high-contrast modes */
+@media (forced-colors: active) {
+  .learn-page__brand {
+    background-image: none;
+    color: CanvasText;
+  }
+}
+
+/* Introductory description */
+.learn-page__introduction p {
+  max-width: var(--width-prose);
+
+  color: var(--color-text-secondary);
+
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-relaxed);
+}
+
+/* Getting Started recommendation */
+.card.learn-page__getting-started {
+  align-items: flex-start;
+  gap: var(--space-5);
+  padding: var(--space-5);
+}
+
+/* Getting Started introduction */
+.learn-page__getting-started-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+/* Recommended starting point label */
+.learn-page__getting-started-label {
+  color: var(--color-link);
+
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Getting Started heading */
+.learn-page__getting-started-content h2 {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-snug);
+}
+
+/* Getting Started description */
+.learn-page__getting-started-content p {
+  color: var(--color-text-secondary);
+
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-normal);
+}
+
+/* Getting Started navigation button */
+.learn-page__getting-started > .button-link {
+  flex-shrink: 0;
+}
+
+/* Learning path and lesson preview layout */
+.learn-page__content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-8);
+}
+
+/* Tablet screens */
+@media (min-width: 48rem) {
+  .learn-page {
+    padding-block: var(--space-10) var(--space-16);
+  }
+
+  .learn-page__introduction h1 {
+    font-size: var(--font-size-5xl);
+  }
+
+  .learn-page__introduction p {
+    font-size: var(--font-size-lg);
+  }
+  .card.learn-page__getting-started {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-8);
+    padding: var(--space-6) var(--space-8);
+  }
+
+  .learn-page__getting-started-label {
+    font-size: var(--font-size-md);
+  }
+
+  .learn-page__getting-started-content h2 {
+    font-size: var(--font-size-2xl);
+  }
+
+  .learn-page__getting-started > .button-link {
+    align-self: center;
+  }
+}
+
+/* Desktop screens */
+@media (min-width: 64rem) {
+  .learn-page {
+    padding-block: var(--space-12) var(--space-16);
+  }
+
+  .learn-page__container {
+    gap: var(--space-10);
+  }
+
+  .learn-page__header {
+    padding-bottom: var(--space-10);
+  }
+
+  .learn-page__introduction h1 {
+    font-size: var(--font-size-6xl);
+  }
+
+  .learn-page__introduction p {
+    font-size: var(--font-size-xl);
+  }
+
+  .learn-page__content {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: var(--space-8);
+  }
+}
+
+/* Large desktop screens */
+@media (min-width: 80rem) {
+  .learn-page__content {
+    gap: var(--space-12);
+  }
+}

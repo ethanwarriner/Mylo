@@ -1,0 +1,168 @@
+/* Main lesson preview card */
+.card.lesson-preview {
+  gap: var(--space-6);
+  padding: var(--space-6);
+}
+
+/* Lesson metadata layout */
+.lesson-preview__metadata {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* Category and lesson position */
+.lesson-preview__position {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+}
+
+/* Learning category name */
+.lesson-preview__category {
+  color: var(--color-link);
+
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Lesson position within the category */
+.lesson-preview__progress {
+  color: var(--color-text-secondary);
+
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Estimated reading time */
+.lesson-preview__duration {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+
+  color: var(--color-text-secondary);
+
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+}
+
+/* Reading time icon */
+.lesson-preview__duration svg {
+  flex-shrink: 0;
+}
+
+/* Lesson introduction */
+.lesson-preview__introduction {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* Lesson heading */
+.lesson-preview__title {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  overflow-wrap: anywhere;
+}
+
+/* Lesson description */
+.lesson-preview__description {
+  color: var(--color-text-secondary);
+
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-relaxed);
+}
+
+/* Educational illustration area */
+.lesson-preview__illustration {
+  display: grid;
+  place-items: center;
+
+  width: 100%;
+  min-width: 0;
+  padding-block: var(--space-4);
+}
+
+/* Responsive educational illustrations */
+.lesson-preview__illustration > svg,
+.lesson-preview__illustration > img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Lesson navigation and availability */
+.lesson-preview__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* Upcoming lesson indicator */
+.lesson-preview__status {
+  display: inline-flex;
+  align-items: center;
+
+  padding: var(--space-1) var(--space-3);
+
+  background-color: var(--color-surface-elevated);
+  color: var(--color-text-secondary);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+/* Tablet screens */
+@media (min-width: 48rem) {
+  .card.lesson-preview {
+    gap: var(--space-8);
+    padding: var(--space-8);
+  }
+
+  .lesson-preview__category,
+  .lesson-preview__progress,
+  .lesson-preview__duration {
+    font-size: var(--font-size-md);
+  }
+
+  .lesson-preview__title {
+    font-size: var(--font-size-3xl);
+  }
+
+  .lesson-preview__description {
+    font-size: var(--font-size-lg);
+  }
+
+  .lesson-preview__illustration {
+    padding-block: var(--space-6);
+  }
+}
+
+/* Desktop screens */
+@media (min-width: 64rem) {
+  .lesson-preview__title {
+    font-size: var(--font-size-4xl);
+  }
+}
+
+/* Large desktop screens */
+@media (min-width: 80rem) {
+  .card.lesson-preview {
+    padding: var(--space-10);
+  }
+}
